@@ -1,6 +1,7 @@
 /* Google sign-in for the offline app. It asks Google only for the person's name, email and photo,
    keeps them on this device, and stores nothing in Google. No token is kept after sign-in. */
 (function () {
+  if (window.__g) return;   // shared workspaces are switched on: sign-in is handled there
   var CFG = window.PETEK_CONFIG || {}, CID = CFG.googleClientId || '', SCOPE = 'openid profile email';
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return null; }
   function js(k) { try { return JSON.parse(ls(k) || 'null'); } catch (e) { return null; } }

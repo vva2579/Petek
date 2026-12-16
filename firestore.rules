@@ -1,0 +1,44 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isMember(wid) { return signedIn() && exists(/databases/$(database)/documents/workspaces/$(wid)/members/$(request.auth.uid)); }
+    function isOwner(wid) { return signedIn() && get(/databases/$(database)/documents/workspaces/$(wid)).data.owner == request.auth.uid; }
+
+    // Each person's own list of workspaces and their read markers.
+    match /users/{uid}/{document=**} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+    }
+
+    match /workspaces/{wid} {
+      // The id is a long random code, so knowing it (from an invite link) is what lets you see the name.
+      allow get: if signedIn();
+      allow create: if signedIn() && request.resource.data.owner == request.auth.uid;
+      allow update: if signedIn() && resource.data.owner == request.auth.uid && request.resource.data.owner == resource.data.owner;
+      allow delete: if signedIn() && resource.data.owner == request.auth.uid;
+
+      match /members/{uid} {
+        allow read: if isMember(wid);
+        // You can add only yourself: as owner of a workspace you are creating, or with a valid invite code.
+        allow create: if signedIn() && request.auth.uid == uid && (
+          (request.resource.data.role == 'owner'
+            && getAfter(/databases/$(database)/documents/workspaces/$(wid)).data.owner == uid) ||
+          (request.resource.data.role == 'member'
+            && request.resource.data.token is string
+            && exists(/databases/$(database)/documents/workspaces/$(wid)/invites/$(request.resource.data.token)))
+        );
+        allow update: if signedIn() && request.auth.uid == uid && request.resource.data.role == resource.data.role;
+        allow delete: if signedIn() && (request.auth.uid == uid || isOwner(wid));
+      }
+
+      match /invites/{token} {
+        allow read, write: if isOwner(wid);
+      }
+
+      // Folders, notes, note text and versions: members only.
+      match /items/{document=**} {
+        allow read, write: if isMember(wid);
+      }
+    }
+  }
+}

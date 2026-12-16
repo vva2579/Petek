@@ -1,2 +1,3 @@
-// Google sign-in settings (name, email and photo only; nothing is stored in Google). googleClientId is the OAuth client ID from Google Cloud (it is public, not a secret).
-window.PETEK_CONFIG = { googleClientId: '', redirectUri: 'https://vva2579.github.io/Petek/' };
+// Petek settings. These values are public identifiers, not secrets.
+// firebase: the web app config from the Firebase console. It switches on Google sign-in and shared workspaces.
+window.PETEK_CONFIG = { firebase: null, googleClientId: '', redirectUri: 'https://vva2579.github.io/Petek/' };

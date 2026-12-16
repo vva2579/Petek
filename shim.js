@@ -72,5 +72,5 @@ window.__offline = true;
     onChange: function (f) { onChange = function (p) { if (synced(p)) f(p); }; }
   };
   window.__backup = { all: function () { var a = []; mem.forEach(function (d, p) { a.push({ p: p, d: d }); }); return a; }, put: function (p, d) { return put(p, copy(d)); } };
-  window.claude = { use: function (n) { return ready.then(function () { return n === 'db' ? db : n === 'user' ? user : null; }); } };
+  window.claude = { use: function (n) { return ready.then(function () { if (window.__pick) return window.__pick(n, db, user); return n === 'db' ? db : n === 'user' ? user : null; }); } };
 })();
