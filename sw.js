@@ -1,4 +1,4 @@
-const V = 'petek-v30';
+const V = 'petek-v31';
 const FILES = ['./', 'index.html', 'yjs.js', 'shim.js', 'config.js', 'fb.js', 'cloud.js', 'account.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable.png', 'apple-touch-icon.png',
   'fonts/heebo-hebrew-400-normal.woff2', 'fonts/heebo-hebrew-500-normal.woff2', 'fonts/heebo-hebrew-600-normal.woff2', 'fonts/heebo-hebrew-700-normal.woff2',
   'fonts/heebo-latin-400-normal.woff2', 'fonts/heebo-latin-500-normal.woff2', 'fonts/heebo-latin-600-normal.woff2', 'fonts/heebo-latin-700-normal.woff2',
