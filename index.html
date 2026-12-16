@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Petek</title>
 <meta name="description" content="Folders and notes that work without internet.">
+<script>try{var th=localStorage.getItem("pk.theme"),fz=localStorage.getItem("pk.fs");if(th==="dark"||th==="light")document.documentElement.setAttribute("data-theme",th);if(fz==="s"||fz==="l")document.documentElement.setAttribute("data-fs",fz);}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#f1f1f5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d0d10" media="(prefers-color-scheme: dark)">
@@ -80,6 +81,7 @@ button{font:inherit;color:inherit}
 </style>
 <div id="app">
   <div id="top">
+    <button id="bProf" class="glass ib prof" type="button" hidden></button>
     <button id="bBack" class="glass ib flip" type="button" hidden></button>
     <div id="mini"><span id="miniT"></span><span id="miniS"></span></div>
     <div id="tools" class="glass pill" hidden>
@@ -170,6 +172,7 @@ h1{font:800 34px/1.12 var(--fd);margin:0;text-wrap:balance;overflow-wrap:anywher
 .sh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px 6px}
 .sh h2{font:700 19px var(--fd);margin:0;overflow-wrap:anywhere}
 .sb{overflow:auto;padding:8px 16px 24px;display:flex;flex-direction:column;gap:12px}
+.sb>*{flex-shrink:0}
 .field{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .btns{display:flex;gap:10px;flex-wrap:wrap}
 .btn{flex:1;font:600 16px var(--fb);padding:12px 18px;border-radius:14px;border:0;background:var(--ink);color:var(--bg);cursor:pointer;min-width:0}
@@ -185,6 +188,20 @@ h1{font:800 34px/1.12 var(--fd);margin:0;text-wrap:balance;overflow-wrap:anywher
 .who span{color:var(--ink2);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row .av.lg{width:34px;height:34px;margin:0}
 .row .av.xl{width:56px;height:56px;margin:0}
+.prof{order:99;width:42px;height:42px;overflow:hidden;border:2px solid var(--acc)!important;background:var(--card)!important}
+[dir=rtl] .prof{order:-1}
+.prof img,.pav img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.prof .ini,.pav .ini{font:700 15px var(--fd);color:var(--ink)}
+.prof svg{width:22px;height:22px;color:var(--ink2)}
+.pav{width:56px;height:56px;border-radius:50%;border:2px solid var(--acc);display:grid;place-items:center;overflow:hidden;flex:none;background:var(--card);box-sizing:border-box}
+.pav .ini{font-size:20px}.pav svg{width:28px;height:28px;color:var(--ink2)}
+.popw{position:fixed;inset:0;z-index:24}
+.pop{position:fixed;z-index:25;min-width:230px;max-width:86vw;background:var(--card);border-radius:18px;box-shadow:var(--shadow);border:1px solid var(--glassb);overflow:hidden;animation:up .14s ease-out}
+.pop .ph{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;flex-direction:column}
+.pop .ph b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pop .ph span{color:var(--ink2);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lbl{font:700 14px var(--fd);color:var(--ink2);margin:6px 4px -4px}
+:root[data-fs=s] .blk:not(.title):not(.h) .tx{font-size:15px}
+:root[data-fs=l] .blk:not(.title):not(.h) .tx{font-size:20px}
 .verp{background:var(--card);border-radius:16px;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;max-height:40vh;overflow:auto}
 .sh2{font:700 15px var(--fd);margin:6px 4px 0;color:var(--ink2)}
 </style>
@@ -322,8 +339,8 @@ var S={lang:ls('cn.lang')||((navigator.language||'').slice(0,2)==='he'?'he':'en'
   items:{s:new Map(),p:new Map()},got:{s:false,p:false},seen:null,seenLocal:{},seenInit:false,route:{k:'root'},key:'',q:'',shut:{},peers:[],prof:new Map(),fail:null,slow:false,live:false,sig:'',sheet:null,mem:new Map(),from:null};
 var ED={eng:null,sp:null,id:null,root:null,layer:null,rows:new Map(),ro:false,um:null,last:null,metaDirty:false,metaT:null,metaP:Promise.resolve(),status:'loading'};
 var OFFLINE=!!window.__offline;
-if(OFFLINE){Object.assign(L.en,{shared:'My folders',sharedHint:'Stored on this phone',allNotes:'All notes',sharedTag:'On this phone',saved:'Saved on this phone',backup:'Back up to a file',restoreFile:'Restore from a file',restoreQ:'Notes from the file are added to this phone. A note that already exists here is replaced by the copy in the file.',choose:'Choose file',install:'Install on Home Screen',installIos:'In Safari, tap Share, then \u201cAdd to Home Screen\u201d. After that it opens with no internet.',installAnd:'Open the browser menu and tap \u201cInstall app\u201d or \u201cAdd to Home screen\u201d. After that it opens with no internet.',installBtn:'Install',noStore:'This browser is not saving notes. Leave private mode and open the page again.',backupDone:'Backup saved',badFile:'That file is not a Petek backup.',hide:'Hide',gSignIn:'Sign in with Google',gWhy:'Sign in so your name and photo appear on the notes you write and edit. Anyone you send your notes to sees who wrote each one. Signing in needs internet once; after that Petek works offline as before. Nothing is stored in your Google account.',gOut:'Sign out',gOutQ:'Your notes stay on this phone. New notes will no longer carry your name.',gProfile:'Profile',gOnPhone:'Not signed in',gLoading:'Signing in…',gFail:'Sign-in did not finish. Try again.',gMine:'Notes you write here carry this name.',welcomeT:'Welcome to Petek',welcome1:'Everything here is saved on this phone and works with no internet.',welcome2:'Swipe a note or folder sideways to edit or delete it',welcome3:'Back up to a file from the \u2022\u2022\u2022 menu now and then',welcome4:'Try ticking this box',startFolder:'Notes'});
-Object.assign(L.he,{shared:'התיקיות שלי',sharedHint:'שמור בטלפון הזה',allNotes:'כל הפתקים',sharedTag:'בטלפון הזה',saved:'נשמר בטלפון הזה',backup:'גיבוי לקובץ',restoreFile:'שחזור מקובץ',restoreQ:'הפתקים מהקובץ יתווספו לטלפון הזה. פתק שכבר קיים כאן יוחלף בעותק שבקובץ.',choose:'בחירת קובץ',install:'התקנה במסך הבית',installIos:'ב-Safari לחצו על שיתוף ואז על \u201cהוסף למסך הבית\u201d. אחרי זה האפליקציה נפתחת בלי אינטרנט.',installAnd:'פתחו את תפריט הדפדפן ולחצו על \u201cהתקנת האפליקציה\u201d או \u201cהוספה למסך הבית\u201d. אחרי זה היא נפתחת בלי אינטרנט.',installBtn:'התקנה',noStore:'הדפדפן הזה לא שומר פתקים. צאו ממצב גלישה פרטית ופתחו שוב.',backupDone:'הגיבוי נשמר',badFile:'הקובץ אינו גיבוי של פתק.',hide:'הסתרה',gSignIn:'כניסה עם Google',gWhy:'התחברו כדי שהשם והתמונה שלכם יופיעו על הפתקים שאתם כותבים ועורכים. מי שתשלחו לו את הפתקים יראה מי כתב כל אחד. הכניסה דורשת אינטרנט פעם אחת; אחר כך פתק עובד בלי אינטרנט כרגיל. שום דבר לא נשמר בחשבון Google שלכם.',gOut:'התנתקות',gOutQ:'הפתקים נשארים בטלפון הזה. פתקים חדשים כבר לא יישאו את שמכם.',gProfile:'פרופיל',gOnPhone:'לא מחובר/ת',gLoading:'מתחבר…',gFail:'הכניסה לא הושלמה. נסו שוב.',gMine:'פתקים שתכתבו כאן יישאו את השם הזה.',welcomeT:'ברוכים הבאים לפתק',welcome1:'הכול נשמר בטלפון הזה ועובד בלי אינטרנט.',welcome2:'החליקו פתק או תיקיה הצידה כדי לערוך או למחוק',welcome3:'מדי פעם גבו לקובץ מתפריט \u2022\u2022\u2022',welcome4:'נסו לסמן את התיבה הזו',startFolder:'פתקים'});}
+if(OFFLINE){Object.assign(L.en,{shared:'My folders',sharedHint:'Stored on this phone',allNotes:'All notes',sharedTag:'On this phone',saved:'Saved on this phone',backup:'Back up to a file',restoreFile:'Restore from a file',restoreQ:'Notes from the file are added to this phone. A note that already exists here is replaced by the copy in the file.',choose:'Choose file',install:'Install on Home Screen',installIos:'In Safari, tap Share, then \u201cAdd to Home Screen\u201d. After that it opens with no internet.',installAnd:'Open the browser menu and tap \u201cInstall app\u201d or \u201cAdd to Home screen\u201d. After that it opens with no internet.',installBtn:'Install',noStore:'This browser is not saving notes. Leave private mode and open the page again.',backupDone:'Backup saved',badFile:'That file is not a Petek backup.',hide:'Hide',pProfile:'Profile',pLogout:'Log out',pAppearance:'Appearance',pSystem:'Automatic',pLight:'Light',pDark:'Dark',pLanguage:'Language',pText:'Note text size',pSmall:'Small',pMedium:'Medium',pLarge:'Large',pName:'Your name',pNameHint:'Shown on the notes you write, here and for anyone you send them to.',pData:'Your notes',pStored:'stored on this phone',pThisPhone:'This phone',pVersion:'Version',gSignIn:'Sign in with Google',gWhy:'Sign in so your name and photo appear on the notes you write and edit. Anyone you send your notes to sees who wrote each one. Signing in needs internet once; after that Petek works offline as before. Nothing is stored in your Google account.',gOut:'Sign out',gOutQ:'Your notes stay on this phone. New notes will no longer carry your name.',gProfile:'Profile',gOnPhone:'Not signed in',gLoading:'Signing in…',gFail:'Sign-in did not finish. Try again.',gMine:'Notes you write here carry this name.',welcomeT:'Welcome to Petek',welcome1:'Everything here is saved on this phone and works with no internet.',welcome2:'Swipe a note or folder sideways to edit or delete it',welcome3:'Back up to a file from the \u2022\u2022\u2022 menu now and then',welcome4:'Try ticking this box',startFolder:'Notes'});
+Object.assign(L.he,{shared:'התיקיות שלי',sharedHint:'שמור בטלפון הזה',allNotes:'כל הפתקים',sharedTag:'בטלפון הזה',saved:'נשמר בטלפון הזה',backup:'גיבוי לקובץ',restoreFile:'שחזור מקובץ',restoreQ:'הפתקים מהקובץ יתווספו לטלפון הזה. פתק שכבר קיים כאן יוחלף בעותק שבקובץ.',choose:'בחירת קובץ',install:'התקנה במסך הבית',installIos:'ב-Safari לחצו על שיתוף ואז על \u201cהוסף למסך הבית\u201d. אחרי זה האפליקציה נפתחת בלי אינטרנט.',installAnd:'פתחו את תפריט הדפדפן ולחצו על \u201cהתקנת האפליקציה\u201d או \u201cהוספה למסך הבית\u201d. אחרי זה היא נפתחת בלי אינטרנט.',installBtn:'התקנה',noStore:'הדפדפן הזה לא שומר פתקים. צאו ממצב גלישה פרטית ופתחו שוב.',backupDone:'הגיבוי נשמר',badFile:'הקובץ אינו גיבוי של פתק.',hide:'הסתרה',pProfile:'פרופיל',pLogout:'התנתקות',pAppearance:'מראה',pSystem:'אוטומטי',pLight:'בהיר',pDark:'כהה',pLanguage:'שפה',pText:'גודל הטקסט בפתק',pSmall:'קטן',pMedium:'בינוני',pLarge:'גדול',pName:'השם שלך',pNameHint:'מופיע על הפתקים שתכתבו, כאן ואצל מי שתשלחו לו אותם.',pData:'הפתקים שלך',pStored:'שמורים בטלפון הזה',pThisPhone:'הטלפון הזה',pVersion:'גרסה',gSignIn:'כניסה עם Google',gWhy:'התחברו כדי שהשם והתמונה שלכם יופיעו על הפתקים שאתם כותבים ועורכים. מי שתשלחו לו את הפתקים יראה מי כתב כל אחד. הכניסה דורשת אינטרנט פעם אחת; אחר כך פתק עובד בלי אינטרנט כרגיל. שום דבר לא נשמר בחשבון Google שלכם.',gOut:'התנתקות',gOutQ:'הפתקים נשארים בטלפון הזה. פתקים חדשים כבר לא יישאו את שמכם.',gProfile:'פרופיל',gOnPhone:'לא מחובר/ת',gLoading:'מתחבר…',gFail:'הכניסה לא הושלמה. נסו שוב.',gMine:'פתקים שתכתבו כאן יישאו את השם הזה.',welcomeT:'ברוכים הבאים לפתק',welcome1:'הכול נשמר בטלפון הזה ועובד בלי אינטרנט.',welcome2:'החליקו פתק או תיקיה הצידה כדי לערוך או למחוק',welcome3:'מדי פעם גבו לקובץ מתפריט \u2022\u2022\u2022',welcome4:'נסו לסמן את התיבה הזו',startFolder:'פתקים'});}
 var T0=Date.now(),SPECIAL={all:1,unread:1,trash:1,unfiled:1},LIST={todo:1,ul:1,ol:1},O_INPUT={input:1},O_OP={op:1};
 function t(k){var v=L[S.lang][k];return v==null?(L.en[k]==null?k:L.en[k]):v;}
 function nNotes(n){if(S.lang==='he')return n===0?'אין פתקים':n===1?'פתק אחד':n===2?'שני פתקים':n+' פתקים';return n===0?'No notes':n===1?'1 note':n+' notes';}
@@ -374,7 +391,7 @@ function others(){var m=new Map();S.peers.forEach(function(p){if(p.isMe||p.kind!
 function peerId(p){return p.by||(p.presence&&typeof p.presence.uid==='string'?p.presence.uid:null);}
 function peerAt(p){var a=p.presence&&p.presence.at;return a&&typeof a==='object'?a:null;}
 function peerColor(p){var c=p.presence&&p.presence.who&&p.presence.who.c;if(typeof c==='string'&&/^(#[0-9a-f]{3,8}|(rgb|hsl)a?\([\d\s.,%\/deg-]+\))$/i.test(c))return c;var x=0,s=String(p.peer||'');for(var i=0;i<s.length;i++)x=(x*31+s.charCodeAt(i))>>>0;return 'hsl('+(x%360)+' 70% 45%)';}
-function AU(){var g=window.__g,p=g&&g.profile;return p&&p.id?'g'+p.id:(S.uid||null);}
+function AU(){var g=window.__g,p=g&&g.profile;if(p&&p.id)return 'g'+p.id;if(OFFLINE&&ls('pk.name')){var d=ls('pk.dev');if(!d){d=newId(10);ls('pk.dev',d);}return 'l'+d;}return S.uid||null;}
 function cachedName(id){if(!id)return t('guest');if(id===S.uid||id===AU())return t('you');var p=S.prof.get(id);return (p&&p.name)||t('someone');}
 function nm(id){return h('span',{class:'nm','data-uid':id||null,text:cachedName(id)});}
 function avatar(id,color,cls){var p=id&&S.prof.get(id);var e=h('img',{class:'av'+(cls?' '+cls:''),alt:'','data-uid':id||null,src:(p&&p.av)||'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='});if(color){e.style.borderColor=color;if(!(p&&p.av))e.style.background=color;}return e;}
@@ -509,7 +526,6 @@ function rootView(){
   if(OFFLINE){
     if(window.__noStore)out.push(h('div',{class:'banner'},h('span',{text:t('noStore')})));
     else if(!STANDALONE&&!ls('cn.noInstall'))out.push(h('div',{class:'banner',style:'align-items:flex-start'},h('span',null,h('b',{text:t('install')}),h('br'),IOS?t('installIos'):t('installAnd')),h('span',{style:'display:flex;flex-direction:column;gap:6px;flex:none'},installEvt?h('button',{class:'btn',type:'button',style:'padding:8px 14px',text:t('installBtn'),onclick:function(){var e=installEvt;installEvt=null;try{e.prompt();}catch(x){}render();}}):null,h('button',{class:'btn alt',type:'button',style:'padding:8px 14px',text:t('hide'),onclick:function(){ls('cn.noInstall','1');render();}}))));
-    var pc=profileCard();if(pc)out.push(pc);
     out.push(h('div',{class:'card'},specialRow('s','all',IC.tray,t('allNotes'),sN.length)));
   }else out.push(h('div',{class:'card'},specialRow('s','all',IC.tray,t('allNotes'),sN.length),specialRow('s','unread',IC.bell,t('unread'),un,un>0),act));
   ['s','p'].forEach(function(sp){
@@ -909,6 +925,7 @@ function historySheet(sp,id){
 }
 
 /* ---------- offline app ---------- */
+var APPV='8';
 var STANDALONE=(function(){try{return !!navigator.standalone||matchMedia('(display-mode: standalone)').matches;}catch(e){return false;}})();
 var IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),installEvt=null;
 function backupExport(){
@@ -930,23 +947,55 @@ function backupImport(){
     b.append(h('p',{class:'note',text:t('restoreQ')}),inp);
   });
 }
-function gStatus(){var g=window.__g,s=g.state,p=g.profile;if(s==='loading')return t('gLoading');if(g.error&&!p)return t('gFail');return p?p.email:t('gOnPhone');}
-function gAvatar(cls){var p=window.__g.profile;if(p&&p.pic)return h('img',{class:'av '+cls,alt:'',src:p.pic});return h('span',{class:'fi',icon:IC.crew});}
-function profileCard(){
-  var g=window.__g;if(!g||g.state==='setup')return null;var p=g.profile;
-  var row=h('button',{class:'row',type:'button'},gAvatar('lg'),h('span',{class:'who'},h('b',{dir:'auto',text:p?(p.name||p.email):t('gSignIn')}),h('span',{dir:'auto',text:gStatus()})),h('span',{class:'chev flip',icon:IC.chev}));
-  row.addEventListener('click',profileSheet);return h('div',{class:'card',style:'margin-bottom:14px'},row);
+function me(){var g=window.__g,p=g&&g.profile;if(p)return {name:p.name||p.email,email:p.email,pic:p.pic||'',google:true};return {name:ls('pk.name')||'',email:'',pic:'',google:false};}
+function initials(n){var w=String(n||'').trim().split(/\s+/).filter(Boolean);return ((w[0]||'').slice(0,1)+(w.length>1?w[w.length-1].slice(0,1):'')).toUpperCase();}
+function faceInto(el){var m=me();if(m.pic)el.replaceChildren(h('img',{alt:'',src:m.pic}));else if(m.name)el.replaceChildren(h('span',{class:'ini',text:initials(m.name)}));else el.innerHTML=IC.crew;}
+function savePerson(){
+  if(!S.db)return;var id=AU(),m=me();if(!id||id==='me')return;var r=S.db.doc('people/'+id);
+  r.get().then(function(sn){var d=sn.exists?sn.data():null;if(!d||d.name!==m.name||d.email!==m.email||(d.pic||'')!==m.pic)return r.set({name:m.name,email:m.email,pic:m.pic});}).then(function(){S.prof.delete(id);schedule();}).catch(function(){});
+}
+function applyTheme(v){
+  var d=document.documentElement;if(v==='dark'||v==='light'){d.setAttribute('data-theme',v);ls('pk.theme',v);}else{d.removeAttribute('data-theme');ls('pk.theme',null);}
+  var c=v==='dark'?'#0d0d10':v==='light'?'#f1f1f5':null,ms=document.querySelectorAll('meta[name=theme-color]');if(ms[0])ms[0].content=c||'#f1f1f5';if(ms[1])ms[1].content=c||'#0d0d10';
+}
+function applyFs(v){var d=document.documentElement;if(v==='s'||v==='l'){d.setAttribute('data-fs',v);ls('pk.fs',v);}else{d.removeAttribute('data-fs');ls('pk.fs',null);}drawCaretsSoon();}
+function segCtl(id,opts,cur,pick){
+  var bs=opts.map(function(o){var b=h('button',{type:'button','aria-pressed':o[0]===cur?'true':'false',text:o[1]});b.onclick=function(){bs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});pick(o[0]);};return b;});
+  return h('div',{class:'seg',id:id,role:'group'},bs);
+}
+function closePop(){var a=document.querySelector('.popw'),b=document.querySelector('.pop');if(a)a.remove();if(b)b.remove();}
+function logOut(){var g=window.__g;confirmSheet(t('pLogout'),t('gOutQ'),t('pLogout'),function(){g.signOut();});}
+function profileMenu(){
+  closePop();var g=window.__g,m=me(),r=$('#bProf').getBoundingClientRect(),canG=g&&g.state!=='setup';
+  var pop=h('div',{class:'pop',role:'menu'},h('div',{class:'ph'},h('b',{dir:'auto',text:m.name||t('pThisPhone')}),h('span',{dir:'auto',text:m.google?m.email:t('gOnPhone')})));
+  function item(icon,label,fn,dng){var b=h('button',{class:'row'+(dng?' dng':''),type:'button',role:'menuitem'},h('span',{class:'mi',icon:icon}),h('span',{class:'rn',text:label}));b.onclick=function(){closePop();fn();};pop.append(b);}
+  item(IC.crew,t('pProfile'),profileSheet);
+  if(m.google)item(IC.back2,t('pLogout'),logOut,true);
+  else if(canG)item(IC.globe,t('gSignIn'),function(){g.signIn();});
+  pop.style.top=(r.bottom+8)+'px';pop.style.right=Math.max(8,window.innerWidth-r.right)+'px';
+  var w=h('div',{class:'popw'});w.onclick=closePop;document.body.append(w,pop);
 }
 function profileSheet(){
-  var g=window.__g;if(!g)return;
-  openSheet(t('gProfile'),function(b){
-    var p=g.profile;
-    if(!p){b.append(h('p',{class:'note',text:t('gWhy')}),h('div',{class:'btns'},h('button',{class:'btn',type:'button',text:t('gSignIn'),onclick:function(){g.signIn();}})));return;}
-    b.append(h('div',{class:'card'},h('div',{class:'row'},gAvatar('xl'),h('span',{class:'who'},h('b',{dir:'auto',text:p.name||p.email}),h('span',{dir:'ltr',text:p.email})))),h('p',{class:'note',text:t('gMine')}));
-    b.append(h('div',{class:'btns'},h('button',{class:'btn alt',type:'button',text:t('gOut'),onclick:function(){confirmSheet(t('gOut'),t('gOutQ'),t('gOut'),function(){g.signOut();});}})));
+  var g=window.__g,canG=g&&g.state!=='setup';
+  openSheet(t('pProfile'),function(b){
+    var m=me(),face=h('span',{class:'pav'});faceInto(face);
+    b.append(h('div',{class:'card'},h('div',{class:'row'},face,h('span',{class:'who'},h('b',{dir:'auto',text:m.name||t('pThisPhone')}),h('span',{dir:'auto',text:m.google?m.email:t('gOnPhone')})))));
+    if(!m.google){
+      var inp=h('input',{class:'field',id:'pName',type:'text',maxlength:'40',dir:'auto',placeholder:t('pName'),value:m.name,autocomplete:'name'});
+      inp.addEventListener('change',function(){var v=inp.value.trim();ls('pk.name',v||null);savePerson();faceInto(face);faceInto($('#bProf'));});
+      b.append(h('div',{class:'lbl',text:t('pName')}),inp,h('p',{class:'note',text:t('pNameHint')}));
+      if(canG)b.append(h('div',{class:'btns'},h('button',{class:'btn',type:'button',text:t('gSignIn'),onclick:function(){g.signIn();}})));
+    }
+    b.append(h('div',{class:'lbl',text:t('pAppearance')}),segCtl('pTheme',[['system',t('pSystem')],['light',t('pLight')],['dark',t('pDark')]],ls('pk.theme')||'system',applyTheme));
+    b.append(h('div',{class:'lbl',text:t('pLanguage')}),segCtl('pLang',[['en','English'],['he','עברית']],S.lang,function(v){if(v!==S.lang){toggleLang();profileSheet();}}));
+    b.append(h('div',{class:'lbl',text:t('pText')}),segCtl('pFs',[['s',t('pSmall')],['m',t('pMedium')],['l',t('pLarge')]],ls('pk.fs')||'m',applyFs));
+    var nN=liveNotes('s').length,nF=all('s').filter(function(x){return x.k==='f';}).length,stat=h('span',{id:'pStat',text:nNotes(nN)+' · '+nFolders(nF)+' · '+t('pStored')});
+    try{if(navigator.storage&&navigator.storage.estimate)navigator.storage.estimate().then(function(e){if(e&&e.usage)stat.textContent+=' · '+(e.usage<1048576?Math.max(1,Math.round(e.usage/1024))+' KB':(e.usage/1048576).toFixed(1)+' MB');}).catch(function(){});}catch(e){}
+    b.append(h('div',{class:'lbl',text:t('pData')}),h('div',{class:'card'},h('div',{class:'row'},h('span',{class:'mi',icon:IC.note}),h('span',{class:'who'},stat)),mRow(IC.tray,t('backup'),backupExport),mRow(IC.back2,t('restoreFile'),backupImport),STANDALONE?null:mRow(IC.folderP,t('install'),function(){ls('cn.noInstall',null);go({k:'root'},'b');})));
+    if(m.google)b.append(h('div',{class:'btns'},h('button',{class:'btn alt',type:'button',text:t('pLogout'),onclick:logOut})));
+    b.append(h('p',{class:'note',style:'text-align:center',text:'Petek · '+t('pVersion')+' '+APPV}));
   });
 }
-function savePerson(){var g=window.__g,p=g&&g.profile;if(!p||!S.db)return;var r=S.db.doc('people/g'+p.id);r.get().then(function(sn){var d=sn.exists?sn.data():null;if(!d||d.name!==p.name||d.email!==p.email||(d.pic||'')!==(p.pic||''))return r.set({name:p.name,email:p.email,pic:p.pic||''});}).then(function(){S.prof.delete('g'+p.id);schedule();}).catch(function(){});}
 function seedLocal(){
   var now=Date.now(),fid=newId(),nid=newId(),d=new Y.Doc(),lines=[['p',t('welcomeT')],['p',t('welcome1')],['ul',t('welcome2')],['ul',t('welcome3')],['todo',t('welcome4')]];
   d.getArray('b').push(lines.map(function(l){return mkBlock(l[0],l[1],newId(8));}));var y=b64u(Y.encodeStateAsUpdate(d));d.destroy();ls('pk.seed',JSON.stringify([fid,nid,now]));
@@ -984,7 +1033,7 @@ function render(){
   $('#bNewF').hidden=isNote||!S.canWrite||!!S.fail||(r.k==='folder'&&!!SPECIAL[r.id]);
   $('#srch').hidden=isNote;$('#stat').hidden=!isNote||!ED.eng;$('#bNew').hidden=!S.canWrite||!!S.fail||!S.db;
   $('#miniT').textContent=(S.mini&&S.mini.t)||'';$('#miniS').textContent=(S.mini&&S.mini.s)||'';
-  var n=others().length;$('#crewN').textContent=n?String(n+1):'';$('#bCrew').hidden=OFFLINE;
+  var n=others().length;$('#crewN').textContent=n?String(n+1):'';$('#bCrew').hidden=OFFLINE;$('#bProf').hidden=!OFFLINE||isNote||!!S.fail;if(OFFLINE)faceInto($('#bProf'));
   onScroll();fillNames();
 }
 function onScroll(){$('#top').classList.toggle('scrolled',$('#scroll').scrollTop>(S.route.k==='note'?40:50));}
@@ -995,7 +1044,7 @@ function boot(){
   $('#bBack').innerHTML=IC.back;$('#tTodo').innerHTML=IC.todo;$('#tFmt').innerHTML=IC.fmt;$('#tUndo').innerHTML=IC.undo;$('#tRedo').innerHTML=IC.redo;$('#bNewF').innerHTML=IC.folderP;$('#bCrew').insertAdjacentHTML('afterbegin',IC.crew);$('#bMore').innerHTML=IC.more;$('#bNew').innerHTML=IC.compose;$('#srchI').innerHTML=IC.search;$('#srchI').style.display='grid';
   applyLang();S.route=parseHash();
   $('#bBack').onclick=function(){go(parentRoute(S.route),'b');};
-  $('#bNew').onclick=newNote;$('#bMore').onclick=moreMenu;$('#bCrew').onclick=crewSheet;
+  $('#bNew').onclick=newNote;$('#bMore').onclick=moreMenu;$('#bCrew').onclick=crewSheet;$('#bProf').onclick=profileMenu;$('#bProf').setAttribute('aria-label',t('pProfile'));
   $('#bNewF').onclick=function(){var r=S.route;if(r.k==='folder'&&!SPECIAL[r.id])newFolder(r.sp,r.id);else newFolder(null,null);};
   ['tTodo','tFmt','tUndo','tRedo'].forEach(function(id){$('#'+id).addEventListener('pointerdown',function(e){e.preventDefault();});});
   $('#tTodo').onclick=function(){var row=curRow();setType(row&&row.type==='todo'?'p':'todo');};
