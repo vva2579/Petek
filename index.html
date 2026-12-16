@@ -561,8 +561,7 @@ function addFolderRow(sp,parent){
 function groupNotes(list){
   var now=Date.now(),year=new Date().getFullYear(),pinned=list.filter(function(n){return n.pin;}),rest=list.filter(function(n){return !n.pin;}).sort(function(a,b){return (b.ua||0)-(a.ua||0);});
   var groups=[],g=new Map();pinned.sort(function(a,b){return (b.ua||0)-(a.ua||0);});if(pinned.length)groups.push([t('pinned'),pinned]);
-  rest.forEach(function(n){var key;if(now-(n.ua||0)<30*864e5)key=t('last30');else{var d=new Date(n.ua||0);key=monthName(d)+(d.getFullYear()===year?'':' '+d.getFullYear());}if(!g.has(key))g.set(key,[]);g.get(key).push(n);});
-  g.forEach(function(v,k){groups.push([k,v]);});return groups;
+  if(rest.length)groups.push([t('unfiled'),rest]);return groups;
 }
 function secHead(key,title,sub){
   var shut=!!S.shut[key];
@@ -1088,7 +1087,7 @@ function historySheet(sp,id){
 }
 
 /* ---------- offline app ---------- */
-var APPV='17';
+var APPV='18';
 var STANDALONE=(function(){try{return !!navigator.standalone||matchMedia('(display-mode: standalone)').matches;}catch(e){return false;}})();
 var IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),installEvt=null;
 function backupExport(){
