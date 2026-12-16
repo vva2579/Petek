@@ -142,7 +142,7 @@ h1{font:800 34px/1.12 var(--fd);margin:0;text-wrap:balance;overflow-wrap:anywher
 .swb.arm .swi{transform:scale(1.3)}
 .fi{color:var(--acc);flex:none;display:grid}
 .ni{flex:none;display:grid;color:var(--acc)}
-.ni svg{width:24px;height:24px}
+.ni svg{width:30px;height:30px}
 .icg{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;background:var(--card);border-radius:14px;padding:10px}
 .icg button{aspect-ratio:1;border-radius:12px;border:0;background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;font:600 13px var(--fb)}
 .icg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.fi svg{width:26px;height:26px}
@@ -1110,7 +1110,7 @@ function historySheet(sp,id){
 }
 
 /* ---------- offline app ---------- */
-var APPV='28';
+var APPV='29';
 var STANDALONE=(function(){try{return !!navigator.standalone||matchMedia('(display-mode: standalone)').matches;}catch(e){return false;}})();
 var IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),installEvt=null;
 function backupExport(){
