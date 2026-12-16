@@ -544,6 +544,18 @@ function swipeRow(row,onTap,onEdit,onDelete,ord){
   var bg=h('div',{class:'swb','aria-hidden':'true'}),wrap=h('div',{class:'sw'},bg,row),sx=0,sy=0,mode=0,dx=0,pid=null,moved=false,side=0,LIM=76,lp=null,ptype='',D=null;
   if(ord){wrap.setAttribute('data-oid',ord.id);wrap.setAttribute('data-ok',ord.k+ord.sp);}
   function canOrd(){if(!ord||S.q)return false;return ord.k==='f'||S.route.k==='root'||(S.route.k==='folder'&&!SPECIAL[S.route.id]);}
+  function isDel(){return document.documentElement.dir==='rtl'?dx>0:dx<0;}
+  function paint(){
+    var sd=dx<0?-1:1,d=isDel();
+    if(sd!==side){side=sd;bg.className='swb '+(d?'del':'edit');bg.style.flexDirection=dx<0?'row-reverse':'row';bg.replaceChildren(h('span',{class:'swi',icon:d?IC.trash:IC.edit}),h('span',{text:d?t('del'):t('edit')}));}
+    bg.classList.toggle('arm',Math.abs(dx)>=LIM);row.style.transform='translateX('+dx+'px)';
+  }
+  function end(fire){
+    var go=fire&&Math.abs(dx)>=LIM,d=isDel();
+    row.style.transition='transform .18s ease-out';row.style.transform='';mode=0;pid=null;
+    setTimeout(function(){row.style.transition='';bg.style.display='';side=0;},200);
+    if(go){if(d)onDelete();else onEdit();}
+  }
   function dragStart(){
     var card=wrap.parentElement,key=wrap.getAttribute('data-ok');if(!card||mode!==1)return;var sibs=[].filter.call(card.children,function(c){return c.getAttribute&&c.getAttribute('data-ok')===key;});if(sibs.length<2)return;
     var sc=$('#scroll'),st=sc.scrollTop,wr=wrap.getBoundingClientRect(),others=sibs.filter(function(c){return c!==wrap;});mode=3;moved=true;S.dragging=true;try{row.setPointerCapture(pid);}catch(_){}
@@ -663,7 +675,7 @@ function rootView(){
     out.push(secHead('root'+sp,sp==='s'?t('shared'):t('priv'),sp==='s'?t('sharedHint'):t('privHint')));
     if(S.shut['root'+sp])return;
     var rows=foldersIn(sp,null).map(function(f){return folderRow(sp,f);}),loose=notesIn(sp,null).length;
-    if(loose)rows.push(specialRow(sp,'unfiled',IC.note,t('unfiled'),loose,sp==='s'&&notesIn(sp,null).some(function(x){return isUnread(sp,x);})));
+    if(loose&&sp==='p')rows.push(specialRow(sp,'unfiled',IC.note,t('unfiled'),loose,sp==='s'&&notesIn(sp,null).some(function(x){return isUnread(sp,x);})));
     var ar=addFolderRow(sp,null);if(ar)rows.push(ar);
     out.push(h('div',{class:'card'},rows.length?rows:h('div',{class:'empty',text:t('emptyFolders')})));
   });
@@ -1298,7 +1310,7 @@ function historySheet(sp,id){
 }
 
 /* ---------- offline app ---------- */
-var APPV='38';
+var APPV='39';
 var STANDALONE=(function(){try{return !!navigator.standalone||matchMedia('(display-mode: standalone)').matches;}catch(e){return false;}})();
 var IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),installEvt=null;
 function backupExport(){
