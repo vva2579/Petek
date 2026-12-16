@@ -1091,7 +1091,7 @@ function historySheet(sp,id){
 }
 
 /* ---------- offline app ---------- */
-var APPV='22';
+var APPV='23';
 var STANDALONE=(function(){try{return !!navigator.standalone||matchMedia('(display-mode: standalone)').matches;}catch(e){return false;}})();
 var IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),installEvt=null;
 function backupExport(){
@@ -1235,7 +1235,7 @@ function offlineBoot(){
   try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
   window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();installEvt=e;schedule();});
   window.addEventListener('appinstalled',function(){installEvt=null;STANDALONE=true;schedule();});
-  if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(function(){});
+  if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){var hadSW=!!navigator.serviceWorker.controller,swRe=false,swGo=function(){if(swRe||!hadSW)return;if(S.route&&S.route.k==='note'){window.addEventListener('hashchange',function(){setTimeout(swGo,50);},{once:true});return;}swRe=true;location.reload();};navigator.serviceWorker.addEventListener('controllerchange',swGo);navigator.serviceWorker.register('sw.js').then(function(reg){document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')reg.update().catch(function(){});});}).catch(function(){});}
 }
 
 /* ---------- render ---------- */
