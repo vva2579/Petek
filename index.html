@@ -87,7 +87,7 @@ button{font:inherit;color:inherit}
   <div id="top">
     <button id="bProf" class="glass ib prof" type="button" hidden></button>
     <button id="bBack" class="glass ib flip" type="button" hidden></button>
-    <div id="mini"><span id="miniT"></span><span id="miniS"></span><input id="tTitle" type="text" maxlength="120" dir="auto" autocomplete="off" enterkeyhint="next" hidden></div>
+    <div id="mini"><span id="miniT"></span><span id="miniS"></span><input id="tTitle" type="text" maxlength="120" autocomplete="off" enterkeyhint="next" hidden></div>
     <div id="tools" class="glass pill" hidden>
       <button id="tTodo" class="ib" type="button"></button>
       <button id="tFmt" class="ib" type="button"></button>
@@ -155,7 +155,7 @@ h1{font:800 34px/1.12 var(--fd);margin:0;text-wrap:balance;overflow-wrap:anywher
 .chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:3px 10px;padding-inline-start:4px;border-radius:999px;background:var(--card)}
 .chip .av{margin:0;border-width:2px}
 .banner{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border-radius:16px;padding:10px 14px;margin-bottom:10px;font-size:14px}
-#ed{position:relative;padding:0 6px;min-height:55vh}
+#ed{position:relative;padding:0 6px 80vh;min-height:55vh}
 .blk{display:flex;align-items:flex-start;gap:8px;padding:2px 0}
 .tx{flex:1;min-width:0;outline:none;white-space:pre-wrap;overflow-wrap:anywhere;min-height:1.5em;font-size:17px;line-height:1.5;-webkit-user-select:text;user-select:text;caret-color:var(--acc)}
 .blk.title .tx{font:800 28px/1.2 var(--fd);margin-bottom:8px;min-height:1.2em}
@@ -167,7 +167,14 @@ h1{font:800 34px/1.12 var(--fd);margin:0;text-wrap:balance;overflow-wrap:anywher
 .blk.todo .mk svg{width:14px;height:14px;display:none}
 .blk.todo.done .mk{background:var(--acc);border-color:var(--acc);color:#fff}
 .blk.todo.done .mk svg{display:block}
-.blk.todo.done .tx{color:var(--ink2)}
+.blk.todo.done .tx{color:var(--ink2);text-decoration:line-through}
+.blk.xb .tx{font-weight:700}.blk.xi .tx{font-style:italic}.blk.xu .tx{text-decoration:underline}.blk.todo.done.xu .tx{text-decoration:underline line-through}
+.blk.zs .tx{font-size:14px!important}.blk.zl .tx{font-size:21px!important}.blk.zx .tx{font-size:27px!important;line-height:1.35}
+.blk .tx{border-radius:5px}
+.flbl{font:700 14px var(--fd);color:var(--ink2);margin:6px 4px -4px}
+.swt{display:flex;gap:10px;flex-wrap:wrap;background:var(--card);border-radius:14px;padding:10px 12px}
+.swt button{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);padding:0;cursor:pointer;display:grid;place-items:center;font:700 14px var(--fb);color:var(--ink);background:var(--card)}
+.swt button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
 ::highlight(detect){color:var(--accink);text-decoration:underline}
 .cl{position:absolute;inset:0;pointer-events:none;overflow:visible}
 .rc{position:absolute;width:2px;border-radius:1px}
@@ -344,8 +351,8 @@ var IC={
   edit:sv('<path d="M4 20h4L19 9l-4-4L4 16z"/>'),note:sv('<path d="M6 3.500h9l4 4V20a.500.500 0 0 1-.500.500h-12.500a.500.500 0 0 1-.500-.500V4"/><path d="M9 12h6M9 16h6"/>'),
   back2:sv('<path d="M9 14l-4-4 4-4"/><path d="M5 10h9a5 5 0 0 1 0 10h-2"/>')
 };
-var L={en:{appName:'Petek',folders:'Folders',shared:'Crew workspace',sharedHint:'Everyone invited sees this',priv:'Private',privHint:'Only you see this',allNotes:'All shared notes',unread:'Unread',activity:'Activity',trash:'Recently deleted',unfiled:'Notes',search:'Search',results:'Results',noResults:'Nothing matches',newFolder:'New folder',folderName:'Folder name',create:'Create',save:'Save',cancel:'Cancel',rename:'Rename',del:'Delete',delFolder:'Delete folder',delFolderQ:'Notes inside move to Recently deleted.',move:'Move to folder',pin:'Pin to top',unpin:'Unpin',history:'Version history',restore:'Restore',restoreVer:'Restore this version',delForever:'Delete forever',delForeverQ:'This cannot be undone.',pinned:'Pinned',last30:'Last 30 days',untitled:'New note',noText:'No additional text',titlePh:'Title',edited:'Edited',sharedTag:'Shared',privTag:'Private',hereNow:'Here now',you:'You',someone:'Someone',guest:'Guest',crew:'Crew',contributors:'Has edited',invite:'To add people, use Share at the top of this page. Contributors and Editors can edit. Viewers can only read.',role:'Your role',rOwner:'Owner',rEditor:'Editor',rContrib:'Contributor',rViewer:'Viewer',inWord:'in',browsing:'browsing folders',inPrivate:'in private notes',saved:'Saved',saving:'Saving…',offline:'Offline. Changes are kept on this device.',unreachable:'Can’t reach the workspace yet',readonly:'View only',toolarge:'This note is too long to save. Split it in two.',loading:'Loading…',slow:'Still connecting. Notes appear when the workspace answers.',noHost:'Open this page in Claude to load the workspace.',noDb:'Sign in to Claude to open this workspace.',emptyFolder:'No notes here yet',emptyFolders:'No folders yet',holdHint:'Swipe a note or folder sideways to edit or delete it.',edit:'Edit',delNote:'Delete this note?',delNoteQ:'It moves to Recently deleted and stays there for 30 days.',lang:'עברית',more:'More',back:'Back',close:'Close',compose:'New note',fmt:'Format',heading:'Heading',body:'Body',checklist:'Checklist',bullets:'Bulleted list',numbers:'Numbered list',undo:'Undo',redo:'Redo',inTrash:'This note is in Recently deleted.',gone:'This note no longer exists.',trashHint:'Notes stay here for 30 days.',aEdited:'edited',aCreated:'created',aDeleted:'deleted',aFolder:'created folder',noActivity:'No activity yet',noVersions:'No earlier versions yet. One is kept for every 10 minutes of editing.',readOnlyToast:'You have view-only access.',saveFail:'Could not save. Check your connection.',spShared:'Shared with crew',spPriv:'Private',restored:'Restored',moved:'Moved',noOne:'Nobody else is here right now',typing:'is here',toggle:'Toggle done',collapse:'Collapse',lastEdit:'last edit'},
-he:{appName:'פתק',folders:'תיקיות',shared:'מרחב הצוות',sharedHint:'כל מי שהוזמן רואה את זה',priv:'פרטי',privHint:'רק את/ה רואה את זה',allNotes:'כל הפתקים המשותפים',unread:'לא נקראו',activity:'פעילות',trash:'נמחקו לאחרונה',unfiled:'פתקים',search:'חיפוש',results:'תוצאות',noResults:'לא נמצאו תוצאות',newFolder:'תיקיה חדשה',folderName:'שם התיקיה',create:'יצירה',save:'שמירה',cancel:'ביטול',rename:'שינוי שם',del:'מחיקה',delFolder:'מחיקת תיקיה',delFolderQ:'הפתקים שבתוכה יעברו לנמחקו לאחרונה.',move:'העברה לתיקיה',pin:'הצמדה למעלה',unpin:'ביטול הצמדה',history:'היסטוריית גרסאות',restore:'שחזור',restoreVer:'שחזור הגרסה הזו',delForever:'מחיקה לצמיתות',delForeverQ:'אי אפשר לבטל את הפעולה.',pinned:'מוצמדים',last30:'30 הימים האחרונים',untitled:'פתק חדש',noText:'אין מלל נוסף',titlePh:'כותרת',edited:'נערך',sharedTag:'משותף',privTag:'פרטי',hereNow:'כאן עכשיו',you:'את/ה',someone:'מישהו',guest:'אורח',crew:'הצוות',contributors:'ערכו כאן',invite:'כדי להוסיף אנשים, השתמשו בכפתור השיתוף בראש העמוד. משתתפים ועורכים יכולים לערוך. צופים יכולים רק לקרוא.',role:'התפקיד שלך',rOwner:'בעלים',rEditor:'עורך',rContrib:'משתתף',rViewer:'צופה',inWord:'בתוך',browsing:'מעיין/ת בתיקיות',inPrivate:'בפתקים פרטיים',saved:'נשמר',saving:'שומר…',offline:'אין חיבור. השינויים נשמרים במכשיר הזה.',unreachable:'עדיין אין חיבור למרחב',readonly:'צפייה בלבד',toolarge:'הפתק ארוך מדי לשמירה. פצלו אותו לשניים.',loading:'טוען…',slow:'עדיין מתחבר. הפתקים יופיעו כשהמרחב יענה.',noHost:'פתחו את העמוד בתוך Claude כדי לטעון את המרחב.',noDb:'התחברו ל-Claude כדי לפתוח את המרחב.',emptyFolder:'אין כאן פתקים עדיין',emptyFolders:'אין תיקיות עדיין',holdHint:'החליקו פתק או תיקיה הצידה כדי לערוך או למחוק.',edit:'עריכה',delNote:'למחוק את הפתק?',delNoteQ:'הפתק יעבור לנמחקו לאחרונה ויישאר שם 30 יום.',lang:'English',more:'עוד',back:'חזרה',close:'סגירה',compose:'פתק חדש',fmt:'עיצוב',heading:'כותרת',body:'גוף',checklist:'רשימת משימות',bullets:'רשימת תבליטים',numbers:'רשימה ממוספרת',undo:'ביטול',redo:'ביצוע מחדש',inTrash:'הפתק נמצא בנמחקו לאחרונה.',gone:'הפתק הזה כבר לא קיים.',trashHint:'פתקים נשארים כאן 30 יום.',aEdited:'ערך/ה את',aCreated:'יצר/ה את',aDeleted:'מחק/ה את',aFolder:'יצר/ה את התיקיה',noActivity:'אין פעילות עדיין',noVersions:'אין גרסאות קודמות עדיין. נשמרת גרסה לכל 10 דקות עריכה.',readOnlyToast:'יש לך הרשאת צפייה בלבד.',saveFail:'השמירה נכשלה. בדקו את החיבור.',spShared:'משותף לצוות',spPriv:'פרטי',restored:'שוחזר',moved:'הועבר',noOne:'אף אחד אחר לא כאן כרגע',typing:'כאן',toggle:'סימון כבוצע',collapse:'כיווץ',lastEdit:'עריכה אחרונה'}};
+var L={en:{appName:'Petek',folders:'Folders',shared:'Crew workspace',sharedHint:'Everyone invited sees this',priv:'Private',privHint:'Only you see this',allNotes:'All shared notes',unread:'Unread',activity:'Activity',trash:'Recently deleted',unfiled:'Notes',search:'Search',results:'Results',noResults:'Nothing matches',newFolder:'New folder',folderName:'Folder name',create:'Create',save:'Save',cancel:'Cancel',rename:'Rename',del:'Delete',delFolder:'Delete folder',delFolderQ:'Notes inside move to Recently deleted.',move:'Move to folder',pin:'Pin to top',unpin:'Unpin',history:'Version history',restore:'Restore',restoreVer:'Restore this version',delForever:'Delete forever',delForeverQ:'This cannot be undone.',pinned:'Pinned',last30:'Last 30 days',untitled:'New note',noText:'No additional text',titlePh:'Title',edited:'Edited',sharedTag:'Shared',privTag:'Private',hereNow:'Here now',you:'You',someone:'Someone',guest:'Guest',crew:'Crew',contributors:'Has edited',invite:'To add people, use Share at the top of this page. Contributors and Editors can edit. Viewers can only read.',role:'Your role',rOwner:'Owner',rEditor:'Editor',rContrib:'Contributor',rViewer:'Viewer',inWord:'in',browsing:'browsing folders',inPrivate:'in private notes',saved:'Saved',saving:'Saving…',offline:'Offline. Changes are kept on this device.',unreachable:'Can’t reach the workspace yet',readonly:'View only',toolarge:'This note is too long to save. Split it in two.',loading:'Loading…',slow:'Still connecting. Notes appear when the workspace answers.',noHost:'Open this page in Claude to load the workspace.',noDb:'Sign in to Claude to open this workspace.',emptyFolder:'No notes here yet',emptyFolders:'No folders yet',holdHint:'Swipe a note or folder sideways to edit or delete it.',edit:'Edit',delNote:'Delete this note?',delNoteQ:'It moves to Recently deleted and stays there for 30 days.',lang:'עברית',fStyle:'Style',fBold:'Bold',fItalic:'Italic',fUnderline:'Underline',fSize:'Size',fColor:'Text colour',fMark:'Highlight',fLine:'Line type',fClear:'Clear formatting',fWhole:'Applies to the whole line the cursor is on.',more:'More',back:'Back',close:'Close',compose:'New note',fmt:'Format',heading:'Heading',body:'Body',checklist:'Checklist',bullets:'Bulleted list',numbers:'Numbered list',undo:'Undo',redo:'Redo',inTrash:'This note is in Recently deleted.',gone:'This note no longer exists.',trashHint:'Notes stay here for 30 days.',aEdited:'edited',aCreated:'created',aDeleted:'deleted',aFolder:'created folder',noActivity:'No activity yet',noVersions:'No earlier versions yet. One is kept for every 10 minutes of editing.',readOnlyToast:'You have view-only access.',saveFail:'Could not save. Check your connection.',spShared:'Shared with crew',spPriv:'Private',restored:'Restored',moved:'Moved',noOne:'Nobody else is here right now',typing:'is here',toggle:'Toggle done',collapse:'Collapse',lastEdit:'last edit'},
+he:{appName:'פתק',folders:'תיקיות',shared:'מרחב הצוות',sharedHint:'כל מי שהוזמן רואה את זה',priv:'פרטי',privHint:'רק את/ה רואה את זה',allNotes:'כל הפתקים המשותפים',unread:'לא נקראו',activity:'פעילות',trash:'נמחקו לאחרונה',unfiled:'פתקים',search:'חיפוש',results:'תוצאות',noResults:'לא נמצאו תוצאות',newFolder:'תיקיה חדשה',folderName:'שם התיקיה',create:'יצירה',save:'שמירה',cancel:'ביטול',rename:'שינוי שם',del:'מחיקה',delFolder:'מחיקת תיקיה',delFolderQ:'הפתקים שבתוכה יעברו לנמחקו לאחרונה.',move:'העברה לתיקיה',pin:'הצמדה למעלה',unpin:'ביטול הצמדה',history:'היסטוריית גרסאות',restore:'שחזור',restoreVer:'שחזור הגרסה הזו',delForever:'מחיקה לצמיתות',delForeverQ:'אי אפשר לבטל את הפעולה.',pinned:'מוצמדים',last30:'30 הימים האחרונים',untitled:'פתק חדש',noText:'אין מלל נוסף',titlePh:'כותרת',edited:'נערך',sharedTag:'משותף',privTag:'פרטי',hereNow:'כאן עכשיו',you:'את/ה',someone:'מישהו',guest:'אורח',crew:'הצוות',contributors:'ערכו כאן',invite:'כדי להוסיף אנשים, השתמשו בכפתור השיתוף בראש העמוד. משתתפים ועורכים יכולים לערוך. צופים יכולים רק לקרוא.',role:'התפקיד שלך',rOwner:'בעלים',rEditor:'עורך',rContrib:'משתתף',rViewer:'צופה',inWord:'בתוך',browsing:'מעיין/ת בתיקיות',inPrivate:'בפתקים פרטיים',saved:'נשמר',saving:'שומר…',offline:'אין חיבור. השינויים נשמרים במכשיר הזה.',unreachable:'עדיין אין חיבור למרחב',readonly:'צפייה בלבד',toolarge:'הפתק ארוך מדי לשמירה. פצלו אותו לשניים.',loading:'טוען…',slow:'עדיין מתחבר. הפתקים יופיעו כשהמרחב יענה.',noHost:'פתחו את העמוד בתוך Claude כדי לטעון את המרחב.',noDb:'התחברו ל-Claude כדי לפתוח את המרחב.',emptyFolder:'אין כאן פתקים עדיין',emptyFolders:'אין תיקיות עדיין',holdHint:'החליקו פתק או תיקיה הצידה כדי לערוך או למחוק.',edit:'עריכה',delNote:'למחוק את הפתק?',delNoteQ:'הפתק יעבור לנמחקו לאחרונה ויישאר שם 30 יום.',lang:'English',fStyle:'סגנון',fBold:'מודגש',fItalic:'נטוי',fUnderline:'קו תחתון',fSize:'גודל',fColor:'צבע טקסט',fMark:'סימון',fLine:'סוג שורה',fClear:'ניקוי עיצוב',fWhole:'חל על כל השורה שבה נמצא הסמן.',more:'עוד',back:'חזרה',close:'סגירה',compose:'פתק חדש',fmt:'עיצוב',heading:'כותרת',body:'גוף',checklist:'רשימת משימות',bullets:'רשימת תבליטים',numbers:'רשימה ממוספרת',undo:'ביטול',redo:'ביצוע מחדש',inTrash:'הפתק נמצא בנמחקו לאחרונה.',gone:'הפתק הזה כבר לא קיים.',trashHint:'פתקים נשארים כאן 30 יום.',aEdited:'ערך/ה את',aCreated:'יצר/ה את',aDeleted:'מחק/ה את',aFolder:'יצר/ה את התיקיה',noActivity:'אין פעילות עדיין',noVersions:'אין גרסאות קודמות עדיין. נשמרת גרסה לכל 10 דקות עריכה.',readOnlyToast:'יש לך הרשאת צפייה בלבד.',saveFail:'השמירה נכשלה. בדקו את החיבור.',spShared:'משותף לצוות',spPriv:'פרטי',restored:'שוחזר',moved:'הועבר',noOne:'אף אחד אחר לא כאן כרגע',typing:'כאן',toggle:'סימון כבוצע',collapse:'כיווץ',lastEdit:'עריכה אחרונה'}};
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){}return null;}
 var S={lang:ls('cn.lang')||((navigator.language||'').slice(0,2)==='he'?'he':'en'),db:null,user:null,room:null,me:null,uid:null,canWrite:true,isAdmin:false,isOwner:false,
   items:{s:new Map(),p:new Map()},got:{s:false,p:false},seen:null,seenLocal:{},seenInit:false,route:{k:'root'},key:'',q:'',shut:{},peers:[],prof:new Map(),fail:null,slow:false,live:false,sig:'',sheet:null,mem:new Map(),from:null};
@@ -727,7 +734,9 @@ function b64u(u){var s='';for(var i=0;i<u.length;i+=0x8000)s+=String.fromCharCod
 var PT=(function(){var d=document.createElement('div');try{d.contentEditable='plaintext-only';return d.contentEditable==='plaintext-only'?'plaintext-only':'true';}catch(e){return 'true';}})();
 var HL=(typeof CSS!=='undefined'&&CSS.highlights&&typeof Highlight!=='undefined');
 var RX=/\bhttps?:\/\/[^\s]+|\b\d{1,2}:\d{2}(?:\s*-\s*\d{1,2}:\d{2})?\b|\b\d{1,2}[.\/]\d{1,2}(?:[.\/]\d{2,4})?\b|\+?\d[\d-]{7,}\d/g;
-function mkBlock(type,text,id,done){var m=new Y.Map();m.set('id',id);m.set('t',type);m.set('d',!!done);var x=new Y.Text();if(text)x.insert(0,text);m.set('x',x);return m;}
+var FCOL={red:'#e5484d',orange:'#e8790a',green:'#2f9e44',blue:'#2b7de9',purple:'#8e4ec6',gray:'#8b8d98'},FHL={yellow:'rgba(255,212,38,.42)',green:'rgba(70,200,110,.32)',pink:'rgba(240,100,160,.3)',blue:'rgba(70,150,250,.3)'},FZ={s:' zs',l:' zl',x:' zx'},FKEYS=['b','i','u','c','h','z'];
+function blockFmt(m){var a=null;FKEYS.forEach(function(k){var v=m.get(k);if(v===true||typeof v==='string'&&v.length<12){a=a||{};a[k]=v;}});return a;}
+function mkBlock(type,text,id,done,a){var m=new Y.Map();m.set('id',id);m.set('t',type);m.set('d',!!done);if(a&&typeof a==='object')FKEYS.forEach(function(k){var v=a[k];if(v===true||typeof v==='string'&&v.length<12)m.set(k,v);});var x=new Y.Text();if(text)x.insert(0,text);m.set('x',x);return m;}
 function tr(fn,origin){ED.eng.doc.transact(fn,origin);}
 function indexOfMap(m){var a=ED.eng.blocks.toArray();for(var i=0;i<a.length;i++)if(a[i]===m)return i;return -1;}
 function rowOf(tx){var it=ED.rows.values(),r;while(!(r=it.next()).done)if(r.value.tx===tx)return r.value;return null;}
@@ -790,7 +799,8 @@ function renderBlocks(){
     var row=ED.rows.get(id);if(!row){row=makeRow(id);ED.rows.set(id,row);}
     var type=i===0?'title':(m.get('t')||'p');if(!{p:1,h:1,todo:1,ul:1,ol:1,title:1}[type])type='p';
     num=type==='ol'?num+1:0;row.map=m;row.type=type;
-    var cls='blk '+type+(m.get('d')?' done':'');if(row.el.className!==cls)row.el.className=cls;
+    var cls='blk '+type+(m.get('d')?' done':'')+(i?(m.get('b')?' xb':'')+(m.get('i')?' xi':'')+(m.get('u')?' xu':'')+(FZ[m.get('z')]||''):'');if(row.el.className!==cls)row.el.className=cls;
+    var fc=i?(FCOL[m.get('c')]||''):'',fh=i?(FHL[m.get('h')]||''):'';if(row.fc!==fc){row.fc=fc;row.tx.style.color=fc;}if(row.fh!==fh){row.fh=fh;row.tx.style.backgroundColor=fh;}
     if(type==='todo'){if(!row.mk.firstElementChild)row.mk.innerHTML=IC.check;row.mk.setAttribute('aria-pressed',m.get('d')?'true':'false');}
     else{var mt=type==='ul'?'•':type==='ol'?num+'.':'';if(row.mk.textContent!==mt||row.mk.firstElementChild)row.mk.textContent=mt;}
     var x=m.get('x'),text=x?x.toString():'';
@@ -831,7 +841,7 @@ function splitBlock(row){
   var type=idx===0?'title':(m.get('t')||'p');
   if(idx>0&&LIST[type]&&text===''){tr(function(){m.set('t','p');},O_OP);focusBlock(row.id,0);return;}
   var nid=newId(8),nt=LIST[type]?type:'p',right=text.slice(b);
-  tr(function(){if(text.length-a>0)yt.delete(a,text.length-a);ED.eng.blocks.insert(idx+1,[mkBlock(nt,right,nid)]);},O_OP);
+  tr(function(){if(text.length-a>0)yt.delete(a,text.length-a);ED.eng.blocks.insert(idx+1,[mkBlock(nt,right,nid,false,idx?blockFmt(m):null)]);},O_OP);
   focusBlock(nid,0);
 }
 function mergeBack(row){
@@ -843,15 +853,32 @@ function mergeBack(row){
   tr(function(){if(text)pt.insert(plen,text);ED.eng.blocks.delete(idx,1);},O_OP);
   focusBlock(pid,plen);return true;
 }
+function fmtRow(){var r=ED.last&&ED.rows.get(ED.last);if(r&&r.type!=='title'&&r.map)return r;if(!ED.eng||ED.ro)return null;focusBody();r=ED.last&&ED.rows.get(ED.last);return r&&r.type!=='title'&&r.map?r:null;}
+function formatSheet(){
+  var r=fmtRow();if(!r)return;var m=r.map,id=r.id;
+  function put(k,v){var row=ED.rows.get(id);if(!row||!row.map||ED.ro)return;tr(function(){if(v===false||v==='')row.map.delete(k);else row.map.set(k,v);},O_OP);}
+  openSheet(t('fmt'),function(b){
+    function tog(k,label,style){var on=!!m.get(k),bt=h('button',{type:'button','aria-pressed':on?'true':'false',text:label,style:style});bt.onclick=function(){on=!on;bt.setAttribute('aria-pressed',on?'true':'false');put(k,on);};return bt;}
+    function pick(idp,k,opts,cur){var bs=opts.map(function(o){var bt=h('button',{type:'button','aria-pressed':o[0]===cur?'true':'false','aria-label':o[2]||o[1],text:o[1]});if(o[3])bt.style.background=o[3];bt.onclick=function(){bs.forEach(function(x){x.setAttribute('aria-pressed',x===bt?'true':'false');});put(k,o[0]);};return bt;});return bs;}
+    b.append(h('p',{class:'note',text:t('fWhole')}));
+    b.append(h('div',{class:'flbl',text:t('fStyle')}),h('div',{class:'seg',id:'fSty'},tog('b',t('fBold'),'font-weight:800'),tog('i',t('fItalic'),'font-style:italic'),tog('u',t('fUnderline'),'text-decoration:underline')));
+    b.append(h('div',{class:'flbl',text:t('fSize')}),h('div',{class:'seg',id:'fSz'},pick('z','z',[['s','A','','' ],['','A'],['l','A'],['x','A']],m.get('z')||'').map(function(bt,n){bt.style.fontSize=[13,16,20,25][n]+'px';return bt;})));
+    b.append(h('div',{class:'flbl',text:t('fColor')}),h('div',{class:'swt',id:'fCol'},pick('c','c',[['','A','default']].concat(Object.keys(FCOL).map(function(k){return [k,'',k,FCOL[k]];})),m.get('c')||'')));
+    b.append(h('div',{class:'flbl',text:t('fMark')}),h('div',{class:'swt',id:'fHl'},pick('h','h',[['','\u2715','none']].concat(Object.keys(FHL).map(function(k){return [k,'',k,FHL[k]];})),m.get('h')||'')));
+    b.append(h('div',{class:'flbl',text:t('fLine')}),h('div',{class:'card'},[['h','heading',IC.fmt],['p','body',IC.note],['todo','checklist',IC.todo],['ul','bullets',IC.more],['ol','numbers',IC.todo]].map(function(x){var rw=h('button',{class:'row',type:'button'},h('span',{class:'mi',icon:x[2]}),h('span',{class:'rn',text:t(x[1])}));rw.onclick=function(){closeSheet();ED.last=id;setType(x[0]);};return rw;})));
+    b.append(h('div',{class:'btns'},h('button',{class:'btn alt',type:'button',text:t('fClear'),onclick:function(){FKEYS.forEach(function(k){put(k,false);});closeSheet();}})));
+  });
+}
+function titleDir(){var el=$('#tTitle');if(!el)return;var pg=document.documentElement.dir==='rtl'?'rtl':'ltr';el.setAttribute('dir',dirOf(el.value)||pg);el.style.textAlign=pg==='rtl'?'right':'left';}
 function titleMap(){return ED.eng&&ED.eng.blocks.length?ED.eng.blocks.get(0):null;}
 function syncTitle(){
   var el=$('#tTitle');if(!el||!ED.eng)return;var m=titleMap(),x=m&&m.get('x'),text=x?x.toString():'',old=el.value;el.readOnly=!!ED.ro;
-  if(old===text)return;var foc=document.activeElement===el,a=el.selectionStart,b=el.selectionEnd;el.value=text;
+  if(old===text){titleDir();return;}var foc=document.activeElement===el,a=el.selectionStart,b=el.selectionEnd;el.value=text;titleDir();
   if(foc){var p=0,max=Math.min(old.length,text.length);while(p<max&&old.charCodeAt(p)===text.charCodeAt(p))p++;var s=0;while(s<max-p&&old.charCodeAt(old.length-1-s)===text.charCodeAt(text.length-1-s))s++;
     var map=function(c){if(c<=p)return c;if(c>=old.length-s)return c+(text.length-old.length);return text.length-s;};try{el.setSelectionRange(map(a),map(b));}catch(e){}}
 }
 function onTitleInput(){
-  var el=$('#tTitle');if(ED.ro||!ED.eng)return;var neu=el.value.replace(/[\r\n]+/g,' '),m=titleMap();
+  var el=$('#tTitle');if(ED.ro||!ED.eng)return;titleDir();var neu=el.value.replace(/[\r\n]+/g,' '),m=titleMap();
   if(!m){if(!ED.eng.isLoaded()){el.value='';return;}tr(function(){ED.eng.blocks.insert(0,[mkBlock('p',neu,newId(8))]);},O_OP);return;}
   var yt=m.get('x'),old=yt.toString();if(old===neu)return;
   var p=0,max=Math.min(old.length,neu.length);while(p<max&&old.charCodeAt(p)===neu.charCodeAt(p))p++;
@@ -908,7 +935,7 @@ function showStatus(){
   $('#statT').textContent=txt+(n&&!warn?' · '+nHere(n+1):'');
 }
 function metaSoon(){ED.metaDirty=true;clearTimeout(ED.metaT);ED.metaT=setTimeout(flushMeta,2500);}
-function snapshotBlocks(){return ED.eng.blocks.toArray().slice(0,500).map(function(m){var x=m.get('x');return {t:m.get('t')||'p',x:(x?x.toString():'').slice(0,5000),d:!!m.get('d')};});}
+function snapshotBlocks(){return ED.eng.blocks.toArray().slice(0,500).map(function(m){var x=m.get('x');var o={t:m.get('t')||'p',x:(x?x.toString():'').slice(0,5000),d:!!m.get('d')},a=blockFmt(m);if(a)o.a=a;return o;});}
 function saveVersion(sp,id,b,now){
   var vc=verCol(sp,id);
   return vc.doc('v'+now.toString(36)).set({at:now,by:AU(),b:b}).then(function(){return vc.get();}).then(function(s){var ds=s.docs.slice().sort(function(a,c){return ((c.data()||{}).at||0)-((a.data()||{}).at||0);}),p=Promise.resolve();ds.slice(10).forEach(function(d){p=p.then(function(){return vc.doc(d.id).delete();});});return p;}).catch(function(){});
@@ -974,7 +1001,7 @@ function historySheet(sp,id){
       var prev=h('div',{class:'verp',dir:'auto'}),btn=h('button',{class:'btn',type:'button',text:t('restoreVer')}),sel=vs[0];
       function show(v){sel=v;prev.textContent=v.b.map(function(x){return (x.t==='todo'?(x.d?'☑ ':'☐ '):x.t==='ul'?'• ':'')+String(x.x||'');}).join('\n');}
       btn.onclick=function(){if(!ED.eng||ED.ro||ED.id!==id)return;closeSheet();var cur=snapshotBlocks(),now=Date.now();saveVersion(sp,id,cur,now);
-        tr(function(){ED.eng.blocks.delete(0,ED.eng.blocks.length);ED.eng.blocks.insert(0,sel.b.slice(0,500).map(function(x){return mkBlock({p:1,h:1,todo:1,ul:1,ol:1}[x.t]?x.t:'p',String(x.x||''),newId(8),!!x.d);}));},O_OP);toast(t('restored'));};
+        tr(function(){ED.eng.blocks.delete(0,ED.eng.blocks.length);ED.eng.blocks.insert(0,sel.b.slice(0,500).map(function(x){return mkBlock({p:1,h:1,todo:1,ul:1,ol:1}[x.t]?x.t:'p',String(x.x||''),newId(8),!!x.d,x.a);}));},O_OP);toast(t('restored'));};
       b.append(h('div',{class:'card'},vs.map(function(v){var r=h('button',{class:'row',type:'button'},h('span',{class:'mi',icon:IC.clock}),h('span',{class:'who'},h('b',{text:fmtFull(v.at)}),h('span',null,nm(v.by))));r.onclick=function(){show(v);};return r;})),prev);
       if(S.canWrite&&ED.eng&&!ED.ro)b.append(btn);show(vs[0]);fillNames();
     },function(){b.replaceChildren(h('p',{class:'note',text:t('saveFail')}));});
@@ -982,7 +1009,7 @@ function historySheet(sp,id){
 }
 
 /* ---------- offline app ---------- */
-var APPV='12';
+var APPV='13';
 var STANDALONE=(function(){try{return !!navigator.standalone||matchMedia('(display-mode: standalone)').matches;}catch(e){return false;}})();
 var IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),installEvt=null;
 function backupExport(){
@@ -1151,7 +1178,7 @@ function render(){
   $('#bBack').hidden=isRoot;$('#tools').hidden=!(isNote&&ED.eng&&!ED.ro);
   $('#bNewF').hidden=isNote||!S.canWrite||!!S.fail||(r.k==='folder'&&!!SPECIAL[r.id]);
   $('#srch').hidden=isNote;$('#stat').hidden=!isNote||!ED.eng;$('#bNew').hidden=!S.canWrite||!!S.fail||!S.db;
-  var inNote=isNote&&!!ED.eng;$('#app').classList.toggle('isnote',inNote);$('#tTitle').hidden=!inNote;$('#tTitle').placeholder=t('titlePh');$('#miniT').hidden=inNote;$('#miniS').hidden=inNote;
+  var inNote=isNote&&!!ED.eng;$('#app').classList.toggle('isnote',inNote);$('#tTitle').hidden=!inNote;$('#tTitle').placeholder=t('titlePh');titleDir();$('#miniT').hidden=inNote;$('#miniS').hidden=inNote;
   $('#miniT').textContent=(S.mini&&S.mini.t)||'';$('#miniS').textContent=(S.mini&&S.mini.s)||'';
   var n=others().length;$('#crewN').textContent=n?String(n+1):'';$('#bCrew').hidden=OFFLINE;$('#bProf').hidden=!OFFLINE||isNote||!!S.fail;if(OFFLINE)faceInto($('#bProf'));
   onScroll();fillNames();
@@ -1169,7 +1196,7 @@ function boot(){
   ['tTodo','tFmt','tUndo','tRedo'].forEach(function(id){$('#'+id).addEventListener('pointerdown',function(e){e.preventDefault();});});
   $('#tTodo').onclick=function(){var row=curRow();setType(row&&row.type==='todo'?'p':'todo');};
   $('#tUndo').onclick=undo;$('#tRedo').onclick=redo;
-  $('#tFmt').onclick=function(){var keep=ED.last;openSheet(t('fmt'),function(b){b.append(h('div',{class:'card'},[['h','heading',IC.fmt],['p','body',IC.note],['todo','checklist',IC.todo],['ul','bullets',IC.more],['ol','numbers',IC.todo]].map(function(x){var r=h('button',{class:'row',type:'button'},h('span',{class:'mi',icon:x[2]}),h('span',{class:'rn',text:t(x[1])}));r.onclick=function(){closeSheet();ED.last=keep;setType(x[0]);};return r;})));});};
+  $('#tFmt').onclick=formatSheet;
   $('#q').addEventListener('input',function(){S.q=this.value;render();});
   var tt=$('#tTitle');tt.addEventListener('input',onTitleInput);tt.addEventListener('keydown',function(e){if(e.isComposing||e.keyCode===229)return;if(e.key==='Enter'||e.key==='ArrowDown'){e.preventDefault();focusBody();}});
   tt.addEventListener('compositionstart',function(){if(ED.eng)ED.eng.hold(true);});tt.addEventListener('compositionend',function(){if(ED.eng)ED.eng.hold(false);onTitleInput();});tt.addEventListener('blur',function(){if(ED.eng)ED.eng.hold(false);});
