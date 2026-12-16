@@ -70,6 +70,7 @@ button{font:inherit;color:inherit}
 #bottom{position:absolute;bottom:0;inset-inline:0;z-index:5;display:flex;gap:10px;align-items:center;padding:14px 16px calc(16px + env(safe-area-inset-bottom));pointer-events:none}
 #bottom::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent,var(--bg) 70%)}
 #bottom>*{pointer-events:auto}
+#tTodo,#tFmt{display:none!important}
 .isnote #bottom{justify-content:center;padding:4px 16px 8px}
 .isnote #bottom::before{display:none}
 .isnote #bNew{display:none}
@@ -1091,7 +1092,7 @@ function historySheet(sp,id){
 }
 
 /* ---------- offline app ---------- */
-var APPV='20';
+var APPV='21';
 var STANDALONE=(function(){try{return !!navigator.standalone||matchMedia('(display-mode: standalone)').matches;}catch(e){return false;}})();
 var IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),installEvt=null;
 function backupExport(){
