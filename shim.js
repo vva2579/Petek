@@ -60,7 +60,7 @@ window.__offline = true;
   }
   var me = { id: 'me', name: '', avatarUrl: '', color: '#e8b90a', email: null, isOwner: true, canEdit: true };
   var user = { isOwner: function () { return Promise.resolve(true); }, canEdit: function () { return Promise.resolve(true); }, can: function () { return Promise.resolve(true); }, id: function () { return Promise.resolve('me'); }, me: function () { return Promise.resolve(me); },
-    profiles: function (ids) { var o = {}; [].concat(ids).forEach(function (id) { o[id] = { id: id, name: '', avatarUrl: '', color: '#e8b90a', isMe: id === 'me', guest: false, email: null, roles: null }; }); return Promise.resolve(o); } };
+    profiles: function (ids) { var o = {}; [].concat(ids).forEach(function (id) { var pp = mem.get('people/' + id) || {}; o[id] = { id: id, name: String(pp.name || pp.email || ''), avatarUrl: /^data:image\//.test(pp.pic || '') ? pp.pic : '', color: '#e8b90a', isMe: id === 'me', guest: false, email: null, roles: null }; }); return Promise.resolve(o); } };
   var db = { doc: doc, collection: collection };
   function synced(p) { return p.indexOf('items/') === 0 && p.indexOf('/ver/') < 0; }
   window.__sync = {
