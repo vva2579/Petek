@@ -3,6 +3,8 @@ service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
     function isMember(wid) { return signedIn() && exists(/databases/$(database)/documents/workspaces/$(wid)/members/$(request.auth.uid)); }
+    // App managers: a document admins/<user id> marks one. It can only be created in the Firebase console.
+    function isAdmin() { return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
     function isOwner(wid) { return signedIn() && get(/databases/$(database)/documents/workspaces/$(wid)).data.owner == request.auth.uid; }
 
     // Each person's own list of workspaces and their read markers.
@@ -10,12 +12,21 @@ service cloud.firestore {
       allow read, write: if signedIn() && request.auth.uid == uid;
     }
 
+    match /admins/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+    }
+
     match /workspaces/{wid} {
       // The id is a long random code, so knowing it (from an invite link) is what lets you see the name.
       allow get: if signedIn();
+      allow list: if isAdmin();
       allow create: if signedIn() && request.resource.data.owner == request.auth.uid;
       allow update: if signedIn() && resource.data.owner == request.auth.uid && request.resource.data.owner == resource.data.owner;
-      allow delete: if signedIn() && resource.data.owner == request.auth.uid;
+      allow delete: if signedIn() && (resource.data.owner == request.auth.uid || isAdmin());
+
+      match /{sub=**} {
+        allow read, delete: if isAdmin();
+      }
 
       match /members/{uid} {
         allow read: if isMember(wid);

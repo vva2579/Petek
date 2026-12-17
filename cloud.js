@@ -18,7 +18,7 @@
   function mine() { var p = prof(); return { name: p.name, email: p.email, pic: p.pic }; }
 
   F.onAuthStateChanged(auth, function (u) {
-    U = u || null; state = U ? 'in' : 'out'; if (wsUnsub) { wsUnsub(); wsUnsub = null; } wsList = [];
+    U = u || null; state = U ? 'in' : 'out'; adminOk = false; if (U) { var au = U.uid; F.getDoc(D('admins/' + au)).then(function (s) { if (U && U.uid === au) { adminOk = s.exists(); notify(); } }).catch(function () {}); } if (wsUnsub) { wsUnsub(); wsUnsub = null; } wsList = [];
     if (U) wsUnsub = F.onSnapshot(C('users/' + U.uid + '/ws'), function (s) { wsList = s.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); }).sort(function (a, b) { return String(a.name).localeCompare(String(b.name)); }); notify(); }, function () {});
     readyRes(); notify();
   });
@@ -115,11 +115,46 @@
   function rename(wid, name) { return F.updateDoc(D('workspaces/' + wid), { name: name }).then(function () { return F.updateDoc(D('users/' + U.uid + '/ws/' + wid), { name: name }); }); }
   function removeAll(wid) {
     var base = 'workspaces/' + wid, del = function (p) { return F.deleteDoc(D(p)).catch(function () {}); };
-    return F.getDocs(C(base + '/items')).then(function (s) { return Promise.all(s.docs.map(function (d) { return del(base + '/items/' + d.id + '/body/main').then(function () { return del(base + '/items/' + d.id); }); })); }).catch(function () {})
+    return F.getDocs(C(base + '/items')).then(function (s) { return Promise.all(s.docs.map(function (d) { return delNote(base, d.id); })); }).catch(function () {})
       .then(function () { return revoke(wid).catch(function () {}); })
       .then(function () { return listMembers(wid).then(function (ms) { return Promise.all(ms.filter(function (m) { return m.id !== U.uid; }).map(function (m) { return del(base + '/members/' + m.id); })); }).catch(function () {}); })
       .then(function () { return del(base); }).then(function () { return del(base + '/members/' + U.uid); }).then(function () { return forget(wid); });
   }
+  // ---- app managers' panel: a person is a manager when a document admins/<their user id> exists.
+  //      That document can only be created in the Firebase console, never from the app. ----
+  var adminOk = false;
+  function isAdmin() { return !!(U && adminOk); }
+  function jsz(o) { try { return JSON.stringify(o).length; } catch (e) { return 0; } }
+  function delCol(p) { return F.getDocs(C(p)).then(function (s) { return Promise.all(s.docs.map(function (d) { return F.deleteDoc(D(p + '/' + d.id)).catch(function () {}); })); }).catch(function () {}); }
+  function delNote(base, id) { var p = base + '/items/' + id; return Promise.all([delCol(p + '/body'), delCol(p + '/ver'), delCol(p + '/files')]).then(function () { return F.deleteDoc(D(p)).catch(function () {}); }); }
+  function adminScan() {
+    return F.getDocs(C('workspaces')).then(function (s) {
+      var reads = s.docs.length || 1;
+      return Promise.all(s.docs.map(function (d) {
+        var w = d.data(), base = 'workspaces/' + d.id;
+        return Promise.all([F.getDocs(C(base + '/members')), F.getDocs(C(base + '/items'))]).then(function (r) {
+          reads += (r[0].docs.length || 1) + (r[1].docs.length || 1);
+          var o = { id: d.id, name: w.name || '', owner: w.owner || '', ca: w.ca || 0, folders: 0, notes: 0, trash: 0, files: 0, fileBytes: 0, metaBytes: jsz(w), textBytes: 0, last: w.ca || 0,
+            members: r[0].docs.map(function (m) { var x = m.data(); return { id: m.id, name: x.name || '', email: x.email || '', role: x.role || '', ja: x.ja || 0 }; }) };
+          r[0].docs.forEach(function (m) { o.metaBytes += jsz(m.data()) + 60; });
+          r[1].docs.forEach(function (it) {
+            var x = it.data(); o.metaBytes += jsz(x) + 60;
+            if (x.k === 'f') o.folders++;
+            else if (x.k === 'n') { if (x.del) o.trash++; else o.notes++; o.files += +x.fc || 0; o.fileBytes += +x.fs || 0; o.textBytes += Math.max(400, String(x.search || '').length * 3) * 6; }
+            o.last = Math.max(o.last, +x.ua || 0);
+          });
+          o.bytes = Math.round(o.metaBytes + o.textBytes + o.fileBytes * 1.37); return o;
+        });
+      })).then(function (list) { return { at: Date.now(), reads: reads, list: list }; });
+    });
+  }
+  function adminPurge(wid) { var base = 'workspaces/' + wid; return F.getDocs(C(base + '/items')).then(function (s) { var gone = s.docs.filter(function (d) { var x = d.data(); return x.k === 'n' && x.del; }), pr = Promise.resolve(); gone.forEach(function (d) { pr = pr.then(function () { return delNote(base, d.id); }); }); return pr.then(function () { return gone.length; }); }); }
+  function adminDelete(wid) {
+    var base = 'workspaces/' + wid;
+    return F.getDocs(C(base + '/items')).then(function (s) { var pr = Promise.resolve(); s.docs.forEach(function (d) { pr = pr.then(function () { return delNote(base, d.id); }); }); return pr; })
+      .then(function () { return delCol(base + '/invites'); }).then(function () { return delCol(base + '/members'); }).then(function () { return F.deleteDoc(D(base)); });
+  }
+  window.__admin = { is: isAdmin, uid: function () { return U ? U.uid : ''; }, scan: adminScan, purge: adminPurge, del: adminDelete, removeMember: function (wid, uid) { return F.deleteDoc(D('workspaces/' + wid + '/members/' + uid)); }, project: function () { return (CFG.firebase && CFG.firebase.projectId) || ''; } };
   function start() {
     if (!active()) { if (WID && state === 'out') { /* signed out: fall back to the phone's own notes */ } return; }
     var mref = D('workspaces/' + WID + '/members/' + U.uid);
