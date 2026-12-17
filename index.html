@@ -172,6 +172,7 @@ h1{font:800 34px/1.12 var(--fd);margin:0;text-wrap:balance;overflow-wrap:anywher
 .chip .av{margin:0;border-width:2px}
 .banner{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border-radius:16px;padding:10px 14px;margin-bottom:10px;font-size:14px}
 #ed{position:relative;padding:0 6px 80vh;min-height:55vh}
+#ed:focus,#ed:focus-visible,#ed .tx:focus,#ed .tx:focus-visible{outline:none!important;box-shadow:none!important}
 .blk{display:flex;align-items:flex-start;gap:8px;padding:2px 0}
 .blk.file{display:block;padding:6px 0}
 .blk.file .mk,.blk.file .tx{display:none}
@@ -1372,7 +1373,7 @@ function historySheet(sp,id){
 }
 
 /* ---------- offline app ---------- */
-var APPV='43';
+var APPV='44';
 var STANDALONE=(function(){try{return !!navigator.standalone||matchMedia('(display-mode: standalone)').matches;}catch(e){return false;}})();
 var IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),installEvt=null;
 function backupExport(){
