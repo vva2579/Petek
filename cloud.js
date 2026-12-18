@@ -174,6 +174,7 @@
   };
   window.__cloud = {
     active: active, signedIn: function () { return !!U; }, wid: function () { return active() ? WID : ''; }, uid: function () { return U ? U.uid : ''; }, list: function () { return wsList; }, name: function () { var w = wsList.filter(function (x) { return x.id === WID; })[0]; return (w && w.name) || ls('pk.wsn') || ''; },
+    takeJoin: function (wid, token) { if (/^[a-z0-9]{8,40}$/.test(wid) && /^[a-z0-9]{8,40}$/.test(token)) ls('pk.join', wid + '-' + token); },
     pendingJoin: function () { var j = ls('pk.join'), m = j && /^([a-z0-9]+)-([a-z0-9]+)$/.exec(j); return m ? { wid: m[1], token: m[2] } : null; }, clearJoin: function () { ls('pk.join', null); },
     create: create, join: join, peek: peek, invite: invite, revoke: revoke, members: listMembers, removeMember: removeMember, leave: leave, rename: rename, remove: removeAll, switchTo: switchTo, ready: ready
   };
