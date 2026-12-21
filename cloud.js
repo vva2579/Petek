@@ -11,8 +11,12 @@
   if (!FC || !FC.apiKey || !F) return;
   // With no internet (or Wi-Fi that doesn't connect), Firebase waits up to a minute before giving up on checking the
   // saved sign-in. Cap that check at 6 seconds at start-up so the saved workspace opens from the phone's copy quickly.
-  if (ls('pk.ws') && ls('pk.uid')) window.__fbApiTimeout = 6000;
-  var app = F.initializeApp(FC), auth = F.getAuth(app), db;
+  if (ls('pk.uid')) window.__fbApiTimeout = 2500;
+  var fellBack = false;
+  var app = F.initializeApp(FC), auth, db;
+  // Keep the saved sign-in on the phone and don't load Google's sign-in helper at start-up: it is only needed
+  // when someone actually signs in, and waiting for it with no internet kept the app from opening the workspace.
+  try { auth = F.initializeAuth(app, { persistence: [F.indexedDBLocalPersistence, F.browserLocalPersistence] }); } catch (e) { auth = F.getAuth(app); }
   try { db = F.initializeFirestore(app, { localCache: F.persistentLocalCache({ cacheSizeBytes: -1, tabManager: F.persistentMultipleTabManager() }) }); } catch (e) { db = F.getFirestore(app); }
   var U = null, subs = [], state = 'loading', err = '', wsList = [], wsUnsub = null, members = new Map(), readyRes, ready = new Promise(function (r) { readyRes = r; });
   var WID = ls('pk.ws') || '', DEV = ls('pk.dev'); if (!DEV) { DEV = rid(10); ls('pk.dev', DEV); }
@@ -23,7 +27,8 @@
   function mine() { var p = prof(); return { name: p.name, email: p.email, pic: p.pic }; }
 
   F.onAuthStateChanged(auth, function (u) {
-    U = u || null; state = U ? 'in' : 'out'; adminOk = false; window.__fbApiTimeout = 0; ls('pk.uid', U ? U.uid : null); if (U) { var au = U.uid; F.getDoc(D('admins/' + au)).then(function (s) { if (U && U.uid === au) { adminOk = s.exists(); notify(); } }).catch(function () {}); } if (wsUnsub) { wsUnsub(); wsUnsub = null; } wsList = [];
+    U = u || null; state = U ? 'in' : 'out'; adminOk = false; window.__fbApiTimeout = 0; ls('pk.uid', U ? U.uid : null);
+    if (U && WID && fellBack) { try { if (!sessionStorage.getItem('pk.re')) { sessionStorage.setItem('pk.re', '1'); location.reload(); return; } } catch (e) {} } if (U) { var au = U.uid; F.getDoc(D('admins/' + au)).then(function (s) { if (U && U.uid === au) { adminOk = s.exists(); notify(); } }).catch(function () {}); } if (wsUnsub) { wsUnsub(); wsUnsub = null; } wsList = [];
     if (U) wsUnsub = F.onSnapshot(C('users/' + U.uid + '/ws'), function (s) { wsList = s.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); }).sort(function (a, b) { return String(a.name).localeCompare(String(b.name)); }); notify(); }, function () {});
     readyRes(); notify();
   });
@@ -85,7 +90,7 @@
   function myRole() { var w = wsList.filter(function (x) { return x.id === WID; })[0]; return (w && w.role) || (members.get(U.uid) || {}).role || 'member'; }
   window.__pick = function (n, ldb, luser) {
     var t = new Promise(function (r) { setTimeout(r, WID && ls('pk.uid') ? 15000 : 6000); });
-    return Promise.race([ready, t]).then(function () { if (!active()) return n === 'db' ? ldb : n === 'user' ? luser : null; return n === 'db' ? cdb : n === 'user' ? cuser : null; });
+    return Promise.race([ready, t]).then(function () { if (!active()) { if (WID && state === 'loading') fellBack = true; return n === 'db' ? ldb : n === 'user' ? luser : null; } return n === 'db' ? cdb : n === 'user' ? cuser : null; });
   };
 
   /* ---- workspaces ---- */
@@ -173,7 +178,7 @@
   }
   window.__g = {
     get state() { return state; }, get profile() { return prof(); }, get error() { return err; },
-    signIn: function () { err = ''; return F.signInWithPopup(auth, new F.GoogleAuthProvider()).catch(function (e) { err = String((e && e.code) || 'failed'); notify(); }); },
+    signIn: function () { err = ''; return F.signInWithPopup(auth, new F.GoogleAuthProvider(), F.browserPopupRedirectResolver).catch(function (e) { err = String((e && e.code) || 'failed'); notify(); }); },
     signOut: function () { return F.signOut(auth).then(function () { if (WID) switchTo(''); }); },
     start: start, onState: function (f) { subs.push(f); }
   };
