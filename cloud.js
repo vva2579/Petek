@@ -6,7 +6,12 @@
   function rid(n) { var s = '', a = 'abcdefghijklmnopqrstuvwxyz0123456789', b = new Uint8Array(n); crypto.getRandomValues(b); for (var i = 0; i < n; i++) s += a[b[i] % 36]; return s; }
   // An invite link looks like …/Petek/#join-<workspace>-<code>. Remember it, then wipe it from the address.
   (function () { var m = /^#join-([a-z0-9]{8,40})-([a-z0-9]{8,40})$/.exec(location.hash || ''); if (!m) return; ls('pk.join', m[1] + '-' + m[2]); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; } })();
+  // A Home Screen shortcut to a folder carries its workspace as ?ws=<id> (or ?ws=- for This phone).
+  (function () { try { var q = new URLSearchParams(location.search).get('ws'); if (q === '-') ls('pk.ws', null); else if (q && /^[a-z0-9]{8,40}$/.test(q)) ls('pk.ws', q); } catch (e) {} })();
   if (!FC || !FC.apiKey || !F) return;
+  // With no internet (or Wi-Fi that doesn't connect), Firebase waits up to a minute before giving up on checking the
+  // saved sign-in. Cap that check at 6 seconds at start-up so the saved workspace opens from the phone's copy quickly.
+  if (ls('pk.ws') && ls('pk.uid')) window.__fbApiTimeout = 6000;
   var app = F.initializeApp(FC), auth = F.getAuth(app), db;
   try { db = F.initializeFirestore(app, { localCache: F.persistentLocalCache({ cacheSizeBytes: -1, tabManager: F.persistentMultipleTabManager() }) }); } catch (e) { db = F.getFirestore(app); }
   var U = null, subs = [], state = 'loading', err = '', wsList = [], wsUnsub = null, members = new Map(), readyRes, ready = new Promise(function (r) { readyRes = r; });
@@ -18,7 +23,7 @@
   function mine() { var p = prof(); return { name: p.name, email: p.email, pic: p.pic }; }
 
   F.onAuthStateChanged(auth, function (u) {
-    U = u || null; state = U ? 'in' : 'out'; adminOk = false; if (U) { var au = U.uid; F.getDoc(D('admins/' + au)).then(function (s) { if (U && U.uid === au) { adminOk = s.exists(); notify(); } }).catch(function () {}); } if (wsUnsub) { wsUnsub(); wsUnsub = null; } wsList = [];
+    U = u || null; state = U ? 'in' : 'out'; adminOk = false; window.__fbApiTimeout = 0; ls('pk.uid', U ? U.uid : null); if (U) { var au = U.uid; F.getDoc(D('admins/' + au)).then(function (s) { if (U && U.uid === au) { adminOk = s.exists(); notify(); } }).catch(function () {}); } if (wsUnsub) { wsUnsub(); wsUnsub = null; } wsList = [];
     if (U) wsUnsub = F.onSnapshot(C('users/' + U.uid + '/ws'), function (s) { wsList = s.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); }).sort(function (a, b) { return String(a.name).localeCompare(String(b.name)); }); notify(); }, function () {});
     readyRes(); notify();
   });
@@ -79,7 +84,7 @@
   };
   function myRole() { var w = wsList.filter(function (x) { return x.id === WID; })[0]; return (w && w.role) || (members.get(U.uid) || {}).role || 'member'; }
   window.__pick = function (n, ldb, luser) {
-    var t = new Promise(function (r) { setTimeout(r, 6000); });
+    var t = new Promise(function (r) { setTimeout(r, WID && ls('pk.uid') ? 15000 : 6000); });
     return Promise.race([ready, t]).then(function () { if (!active()) return n === 'db' ? ldb : n === 'user' ? luser : null; return n === 'db' ? cdb : n === 'user' ? cuser : null; });
   };
 
