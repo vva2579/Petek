@@ -859,7 +859,6 @@ function folderView(r){
   if(!grouped){if(pairs.length)out.push(h('div',{class:'card',style:'margin-top:14px'},pairs.map(function(p){return noteRow(p[0],p[1]);})));out.push(h('p',{class:'hint',text:t('trashHint')}));purgeOld(pairs);}
   else groupNotes(notes).forEach(function(g){out.push(plainHead(g[0]));out.push(h('div',{class:'card'},g[1].map(function(n){return noteRow(sp,n);})));});
   if(nar)out.push(h('div',{class:'card',style:'margin-top:14px'},nar));
-  if(!SPECIAL[id])boardsSection(out,sp,id);
   return out;
 }
 function searchView(){
@@ -1536,7 +1535,7 @@ function historySheet(sp,id){
 }
 
 /* ---------- offline app ---------- */
-var APPV='49';
+var APPV='50';
 var STANDALONE=(function(){try{return !!navigator.standalone||matchMedia('(display-mode: standalone)').matches;}catch(e){return false;}})();
 var IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),installEvt=null;
 function backupExport(){
