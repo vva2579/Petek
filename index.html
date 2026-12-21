@@ -50,6 +50,26 @@ button{font:inherit;color:inherit}
 #top::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(var(--bg) 35%,transparent)}
 #top>*{pointer-events:auto}
 .glass{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);border:1px solid var(--glassb);box-shadow:var(--shadow);border-radius:999px}
+.bdc{background:var(--card);border-radius:16px;margin:0 0 12px;overflow:hidden}
+.bdh{display:flex;align-items:center;gap:4px;padding:8px 6px 4px 14px}
+[dir=rtl] .bdh{padding:8px 14px 4px 6px}
+.bdh .fi{margin-inline-end:6px}
+.bdt{flex:1;min-width:0;display:flex;flex-direction:column}
+.bdt b{font:700 16px var(--fd);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bdt span{font-size:13px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bdn:disabled{opacity:.25;cursor:default}
+.bdn svg{transform:none}.bdn.pv svg{transform:scaleX(-1)}
+[dir=rtl] .bdn svg{transform:scaleX(-1)}[dir=rtl] .bdn.pv svg{transform:none}
+.bdgo{border:0;background:var(--acc);color:#111;font:700 13px var(--fb);border-radius:999px;padding:6px 10px;cursor:pointer;flex:none}
+.bdb{padding:4px 16px 14px;min-height:60px;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.bdc.big .bdb{min-height:52vh}
+.bdl{padding:3px 0;font-size:16px;line-height:1.45;display:flex;gap:9px;align-items:flex-start;white-space:pre-wrap;word-break:break-word}
+.bdl.h{font:700 19px var(--fd)}
+.bdl .bk{flex:none;width:18px;height:18px;border:2px solid var(--line);border-radius:50%;margin-top:3px;box-sizing:border-box}
+.bdl.done .bk{background:var(--acc);border-color:var(--acc)}
+.bdl.done .bx{color:var(--ink2);text-decoration:line-through}
+.bdl .bu{flex:none;min-width:16px;color:var(--ink2);text-align:center}
+.bde{color:var(--ink2);padding:12px 0;font-size:15px}
 .ib{position:relative;width:38px;height:38px;display:grid;place-items:center;border:0;background:none;border-radius:50%;cursor:pointer;padding:0;flex:none}
 .glass.ib{border:1px solid var(--glassb);background:var(--glass)}
 .ib svg{width:22px;height:22px}
@@ -411,8 +431,8 @@ var IC={
   edit:sv('<path d="M4 20h4L19 9l-4-4L4 16z"/>'),note:sv('<path d="M6 3.500h9l4 4V20a.500.500 0 0 1-.500.500h-12.500a.500.500 0 0 1-.500-.500V4"/><path d="M9 12h6M9 16h6"/>'),
   back2:sv('<path d="M9 14l-4-4 4-4"/><path d="M5 10h9a5 5 0 0 1 0 10h-2"/>')
 };
-var L={en:{appName:'Petek',folders:'Folders',shared:'Crew workspace',sharedHint:'Everyone invited sees this',priv:'Private',privHint:'Only you see this',allNotes:'All shared notes',unread:'Unread',activity:'Activity',trash:'Recently deleted',unfiled:'Notes',search:'Search',results:'Results',noResults:'Nothing matches',newFolder:'New folder',appOpen:'Open in the Petek app',appOpenYes:'Petek is installed on this device. Copy the invite, then open Petek from your Home Screen and tap \u201cJoin with an invite link\u201d in Profile.',appOpenIos:'If you added Petek to your Home Screen, join from there so the workspace is in your app: copy the invite, open Petek and tap \u201cJoin with an invite link\u201d in Profile. Or join here in the browser.',appCopy:'Copy invite',appCopied:'Copied. Now open Petek from your Home Screen.',appHere:'Join here instead',joinLink:'Join with an invite link',joinPaste:'Paste the invite link',joinBad:'That is not a Petek invite link',adTitle:'App management',adOpen:'Usage and management',adOnly:'Only app managers see this section.',adStorage:'Database storage',adUsed:'{a} used, {p}% of the free 1 GB',adLeft:'room for about {n} more photos',adEst:'Sizes are estimates worked out from note and file records, not exact figures. The Firebase console has the exact numbers.',adTotals:'Whole app',adWs:'Workspaces',adPeople:'People',adFolders:'Folders',adNotes:'Notes',adTrash:'In Recently deleted',adFiles:'Attached files',adWsList:'Workspaces, largest first',adPeopleN:'people',adNotesN:'notes',adNone:'No shared workspaces yet',adLimits:'Free daily limits',adLimitsT:'50,000 reads and 20,000 writes a day, reset around 10:00 Israel time. How much was used today is only shown in the Firebase console.',adLinkUsage:'Open usage in Firebase',adLinkUsers:'Open signed-in users in Firebase',adLinkData:'Open the database in Firebase',adScan:'This check used about {n} of today\u2019s 50,000 reads.',adRefresh:'Check again',adFail:'Could not load',adCreated:'Created',adLast:'Last activity',adSize:'Estimated size',adOwner:'owner',adRemove:'Remove',adRemoveQ:'Remove {n} from \u201c{w}\u201d? They lose access to its notes.',adRemoved:'Removed',adPurge:'Empty Recently deleted ({n})',adPurgeNone:'Nothing to empty',adPurgeQ:'Deleted notes in this workspace and their files are erased for good. This cannot be undone.',adPurged:'{n} notes erased',adDelWs:'Delete workspace',adDelWsQ:'Delete \u201c{w}\u201d for everyone? Its {n} notes and all their files are erased for all {p} people. This cannot be undone.',adDeleted:'Workspace deleted',adWorking:'Working\u2026',attAdd:'Attach a file',attInline:'Put back between the lines',attRotate:'Drag to rotate',crop:'Crop',cropApply:'Apply',cropReset:'Whole picture',attUp:'Attaching\u2026',attDone:'Attached',attFail:'Could not attach the file',attBig:'That file is over 20 MB',attNo:'You do not have permission to attach files here',attFile:'File',attOpen:'Open / save',attRemove:'Remove from note',attGone:'This file is not available here.',attType:'This kind of file cannot be saved from here.',attHost:'This app cannot save files. Open Petek in a browser to save it.',attSaveFail:'Could not save the file',iconColor:'Icon and colour',icIcon:'Icon',icColor:'Icon colour',icNone:'No icon',icDone:'Done',newNoteRow:'New note',folderName:'Folder name',create:'Create',save:'Save',cancel:'Cancel',rename:'Rename',del:'Delete',delFolder:'Delete folder',delFolderQ:'Notes inside move to Recently deleted.',move:'Move to folder',pin:'Pin to top',unpin:'Unpin',history:'Version history',restore:'Restore',restoreVer:'Restore this version',delForever:'Delete forever',delForeverQ:'This cannot be undone.',pinned:'Pinned',last30:'Last 30 days',untitled:'New note',noText:'No additional text',titlePh:'Title',edited:'Edited',sharedTag:'Shared',privTag:'Private',hereNow:'Here now',you:'You',someone:'Someone',guest:'Guest',crew:'Crew',contributors:'Has edited',invite:'To add people, use Share at the top of this page. Contributors and Editors can edit. Viewers can only read.',role:'Your role',rOwner:'Owner',rEditor:'Editor',rContrib:'Contributor',rViewer:'Viewer',inWord:'in',browsing:'browsing folders',inPrivate:'in private notes',saved:'Saved',saving:'Saving…',offline:'Offline. Changes are kept on this device.',unreachable:'Can’t reach the workspace yet',readonly:'View only',toolarge:'This note is too long to save. Split it in two.',loading:'Loading…',slow:'Still connecting. Notes appear when the workspace answers.',noHost:'Open this page in Claude to load the workspace.',noDb:'Sign in to Claude to open this workspace.',emptyFolder:'No notes here yet',emptyFolders:'No folders yet',holdHint:'Swipe a note or folder sideways to edit or delete it.',edit:'Edit',delNote:'Delete this note?',delNoteQ:'It moves to Recently deleted and stays there for 30 days.',lang:'עברית',fStyle:'Style',fBold:'Bold',fItalic:'Italic',fUnderline:'Underline',fSize:'Size',fColor:'Text colour',fMark:'Highlight',fLine:'Line type',fClear:'Clear formatting',fWhole:'Here you style the whole line. To style only some letters, select them and use the bar at the bottom.',more:'More',back:'Back',close:'Close',compose:'New note',fmt:'Format',heading:'Heading',body:'Body',checklist:'Checklist',bullets:'Bulleted list',numbers:'Numbered list',undo:'Undo',redo:'Redo',inTrash:'This note is in Recently deleted.',gone:'This note no longer exists.',trashHint:'Notes stay here for 30 days.',aEdited:'edited',aCreated:'created',aDeleted:'deleted',aFolder:'created folder',noActivity:'No activity yet',noVersions:'No earlier versions yet. One is kept for every 10 minutes of editing.',readOnlyToast:'You have view-only access.',saveFail:'Could not save. Check your connection.',spShared:'Shared with crew',spPriv:'Private',restored:'Restored',moved:'Moved',noOne:'Nobody else is here right now',typing:'is here',toggle:'Toggle done',collapse:'Collapse',lastEdit:'last edit'},
-he:{appName:'פתק',folders:'תיקיות',shared:'מרחב הצוות',sharedHint:'כל מי שהוזמן רואה את זה',priv:'פרטי',privHint:'רק את/ה רואה את זה',allNotes:'כל הפתקים המשותפים',unread:'לא נקראו',activity:'פעילות',trash:'נמחקו לאחרונה',unfiled:'פתקים',search:'חיפוש',results:'תוצאות',noResults:'לא נמצאו תוצאות',newFolder:'תיקיה חדשה',appOpen:'פתיחה באפליקציית פתק',appOpenYes:'פתק מותקנת במכשיר הזה. העתיקו את ההזמנה, פתחו את פתק ממסך הבית והקישו \u201cהצטרפות עם קישור הזמנה\u201d בפרופיל.',appOpenIos:'אם הוספתם את פתק למסך הבית, הצטרפו משם כדי שסביבת העבודה תופיע באפליקציה: העתיקו את ההזמנה, פתחו את פתק והקישו \u201cהצטרפות עם קישור הזמנה\u201d בפרופיל. או הצטרפו כאן בדפדפן.',appCopy:'העתקת ההזמנה',appCopied:'הועתק. עכשיו פתחו את פתק ממסך הבית.',appHere:'הצטרפות כאן',joinLink:'הצטרפות עם קישור הזמנה',joinPaste:'הדביקו את קישור ההזמנה',joinBad:'זה לא קישור הזמנה של פתק',adTitle:'ניהול האפליקציה',adOpen:'שימוש וניהול',adOnly:'רק מנהלי האפליקציה רואים את החלק הזה.',adStorage:'אחסון במסד הנתונים',adUsed:'{a} בשימוש, {p}% מתוך 1GB החינמי',adLeft:'מקום לעוד כ-{n} תמונות',adEst:'הגדלים הם הערכה שמחושבת מרשומות הפתקים והקבצים, לא מספרים מדויקים. המספרים המדויקים נמצאים במסוף Firebase.',adTotals:'כל האפליקציה',adWs:'סביבות עבודה',adPeople:'אנשים',adFolders:'תיקיות',adNotes:'פתקים',adTrash:'בנמחקו לאחרונה',adFiles:'קבצים מצורפים',adWsList:'סביבות עבודה, מהגדולה לקטנה',adPeopleN:'אנשים',adNotesN:'פתקים',adNone:'אין עדיין סביבות עבודה משותפות',adLimits:'מגבלות יומיות בחינם',adLimitsT:'50,000 קריאות ו-20,000 כתיבות ביום, מתאפס בסביבות 10:00 שעון ישראל. כמה נוצל היום מוצג רק במסוף Firebase.',adLinkUsage:'פתיחת השימוש ב-Firebase',adLinkUsers:'פתיחת המשתמשים המחוברים ב-Firebase',adLinkData:'פתיחת מסד הנתונים ב-Firebase',adScan:'הבדיקה הזו השתמשה בכ-{n} מתוך 50,000 הקריאות של היום.',adRefresh:'בדיקה מחדש',adFail:'הטעינה נכשלה',adCreated:'נוצרה',adLast:'פעילות אחרונה',adSize:'גודל משוער',adOwner:'בעלים',adRemove:'הסרה',adRemoveQ:'להסיר את {n} מ\u201c{w}\u201d? הגישה לפתקים שלה תיחסם.',adRemoved:'הוסר',adPurge:'ריקון נמחקו לאחרונה ({n})',adPurgeNone:'אין מה לרוקן',adPurgeQ:'פתקים שנמחקו בסביבת העבודה הזו והקבצים שלהם יימחקו לצמיתות. אי אפשר לבטל.',adPurged:'{n} פתקים נמחקו',adDelWs:'מחיקת סביבת העבודה',adDelWsQ:'למחוק את \u201c{w}\u201d לכולם? {n} הפתקים שבה וכל הקבצים שלהם יימחקו אצל כל {p} האנשים. אי אפשר לבטל.',adDeleted:'סביבת העבודה נמחקה',adWorking:'עובד\u2026',attAdd:'צירוף קובץ',attInline:'החזרה בין השורות',attRotate:'גרירה לסיבוב',crop:'חיתוך',cropApply:'החלה',cropReset:'התמונה המלאה',attUp:'מצרף\u2026',attDone:'צורף',attFail:'לא ניתן היה לצרף את הקובץ',attBig:'הקובץ גדול מ-20MB',attNo:'אין לך הרשאה לצרף קבצים כאן',attFile:'קובץ',attOpen:'פתיחה / שמירה',attRemove:'הסרה מהפתק',attGone:'הקובץ הזה לא זמין כאן.',attType:'אי אפשר לשמור מכאן קובץ מהסוג הזה.',attHost:'האפליקציה הזו לא יכולה לשמור קבצים. פתחו את פתק בדפדפן כדי לשמור.',attSaveFail:'לא ניתן היה לשמור את הקובץ',iconColor:'סמל וצבע',icIcon:'סמל',icColor:'צבע הסמל',icNone:'בלי סמל',icDone:'סיום',newNoteRow:'פתק חדש',folderName:'שם התיקיה',create:'יצירה',save:'שמירה',cancel:'ביטול',rename:'שינוי שם',del:'מחיקה',delFolder:'מחיקת תיקיה',delFolderQ:'הפתקים שבתוכה יעברו לנמחקו לאחרונה.',move:'העברה לתיקיה',pin:'הצמדה למעלה',unpin:'ביטול הצמדה',history:'היסטוריית גרסאות',restore:'שחזור',restoreVer:'שחזור הגרסה הזו',delForever:'מחיקה לצמיתות',delForeverQ:'אי אפשר לבטל את הפעולה.',pinned:'מוצמדים',last30:'30 הימים האחרונים',untitled:'פתק חדש',noText:'אין מלל נוסף',titlePh:'כותרת',edited:'נערך',sharedTag:'משותף',privTag:'פרטי',hereNow:'כאן עכשיו',you:'את/ה',someone:'מישהו',guest:'אורח',crew:'הצוות',contributors:'ערכו כאן',invite:'כדי להוסיף אנשים, השתמשו בכפתור השיתוף בראש העמוד. משתתפים ועורכים יכולים לערוך. צופים יכולים רק לקרוא.',role:'התפקיד שלך',rOwner:'בעלים',rEditor:'עורך',rContrib:'משתתף',rViewer:'צופה',inWord:'בתוך',browsing:'מעיין/ת בתיקיות',inPrivate:'בפתקים פרטיים',saved:'נשמר',saving:'שומר…',offline:'אין חיבור. השינויים נשמרים במכשיר הזה.',unreachable:'עדיין אין חיבור למרחב',readonly:'צפייה בלבד',toolarge:'הפתק ארוך מדי לשמירה. פצלו אותו לשניים.',loading:'טוען…',slow:'עדיין מתחבר. הפתקים יופיעו כשהמרחב יענה.',noHost:'פתחו את העמוד בתוך Claude כדי לטעון את המרחב.',noDb:'התחברו ל-Claude כדי לפתוח את המרחב.',emptyFolder:'אין כאן פתקים עדיין',emptyFolders:'אין תיקיות עדיין',holdHint:'החליקו פתק או תיקיה הצידה כדי לערוך או למחוק.',edit:'עריכה',delNote:'למחוק את הפתק?',delNoteQ:'הפתק יעבור לנמחקו לאחרונה ויישאר שם 30 יום.',lang:'English',fStyle:'סגנון',fBold:'מודגש',fItalic:'נטוי',fUnderline:'קו תחתון',fSize:'גודל',fColor:'צבע טקסט',fMark:'סימון',fLine:'סוג שורה',fClear:'ניקוי עיצוב',fWhole:'כאן מעצבים את כל השורה. כדי לעצב רק חלק מהאותיות, סמנו אותן והשתמשו בסרגל שבתחתית.',more:'עוד',back:'חזרה',close:'סגירה',compose:'פתק חדש',fmt:'עיצוב',heading:'כותרת',body:'גוף',checklist:'רשימת משימות',bullets:'רשימת תבליטים',numbers:'רשימה ממוספרת',undo:'ביטול',redo:'ביצוע מחדש',inTrash:'הפתק נמצא בנמחקו לאחרונה.',gone:'הפתק הזה כבר לא קיים.',trashHint:'פתקים נשארים כאן 30 יום.',aEdited:'ערך/ה את',aCreated:'יצר/ה את',aDeleted:'מחק/ה את',aFolder:'יצר/ה את התיקיה',noActivity:'אין פעילות עדיין',noVersions:'אין גרסאות קודמות עדיין. נשמרת גרסה לכל 10 דקות עריכה.',readOnlyToast:'יש לך הרשאת צפייה בלבד.',saveFail:'השמירה נכשלה. בדקו את החיבור.',spShared:'משותף לצוות',spPriv:'פרטי',restored:'שוחזר',moved:'הועבר',noOne:'אף אחד אחר לא כאן כרגע',typing:'כאן',toggle:'סימון כבוצע',collapse:'כיווץ',lastEdit:'עריכה אחרונה'}};
+var L={en:{appName:'Petek',folders:'Folders',shared:'Crew workspace',sharedHint:'Everyone invited sees this',priv:'Private',privHint:'Only you see this',allNotes:'All shared notes',unread:'Unread',activity:'Activity',trash:'Recently deleted',unfiled:'Notes',search:'Search',results:'Results',noResults:'Nothing matches',newFolder:'New folder',boards:'Boards',board:'Board',bdNew:'New board',bdName:'Name',bdNow:'Now',today:'Today',tomorrow:'Tomorrow',yesterday:'Yesterday',bdPrev:'Previous',bdNext:'Next',bdOpen:'Open this page',bdEmpty:'Tap to write',bdNone:'Nothing here yet',bdEvery:'Changes every',bdHours:'hours',bd12:'12 hours',bd24:'Day',bd168:'Week',bdCustom:'Or every',bdStarts:'Starts at',bdKeep:'Each page deletes itself 7 days after its time is over, so boards don\u2019t fill up storage. You can look back up to 7 days and plan ahead.',bdSettings:'Board settings',bdDel:'Delete board',bdDelQ:'Delete \u201c{n}\u201d and all its pages?',bdSchOn:'Make it a schedule folder',bdSchSet:'Schedule settings',bdSchOff:'Back to a normal folder',bdSchOffQ:'The folder opens as a normal folder again. Its schedule pages are deleted within a day.',bdSchSub:'Schedule · changes every {p}',bdSwipe:'Swipe or use the arrows to see the past 7 days and what\u2019s coming. Tap to write.',appOpen:'Open in the Petek app',appOpenYes:'Petek is installed on this device. Copy the invite, then open Petek from your Home Screen and tap \u201cJoin with an invite link\u201d in Profile.',appOpenIos:'If you added Petek to your Home Screen, join from there so the workspace is in your app: copy the invite, open Petek and tap \u201cJoin with an invite link\u201d in Profile. Or join here in the browser.',appCopy:'Copy invite',appCopied:'Copied. Now open Petek from your Home Screen.',appHere:'Join here instead',joinLink:'Join with an invite link',joinPaste:'Paste the invite link',joinBad:'That is not a Petek invite link',adTitle:'App management',adOpen:'Usage and management',adOnly:'Only app managers see this section.',adStorage:'Database storage',adUsed:'{a} used, {p}% of the free 1 GB',adLeft:'room for about {n} more photos',adEst:'Sizes are estimates worked out from note and file records, not exact figures. The Firebase console has the exact numbers.',adTotals:'Whole app',adWs:'Workspaces',adPeople:'People',adFolders:'Folders',adNotes:'Notes',adTrash:'In Recently deleted',adFiles:'Attached files',adWsList:'Workspaces, largest first',adPeopleN:'people',adNotesN:'notes',adNone:'No shared workspaces yet',adLimits:'Free daily limits',adLimitsT:'50,000 reads and 20,000 writes a day, reset around 10:00 Israel time. How much was used today is only shown in the Firebase console.',adLinkUsage:'Open usage in Firebase',adLinkUsers:'Open signed-in users in Firebase',adLinkData:'Open the database in Firebase',adScan:'This check used about {n} of today\u2019s 50,000 reads.',adRefresh:'Check again',adFail:'Could not load',adCreated:'Created',adLast:'Last activity',adSize:'Estimated size',adOwner:'owner',adRemove:'Remove',adRemoveQ:'Remove {n} from \u201c{w}\u201d? They lose access to its notes.',adRemoved:'Removed',adPurge:'Empty Recently deleted ({n})',adPurgeNone:'Nothing to empty',adPurgeQ:'Deleted notes in this workspace and their files are erased for good. This cannot be undone.',adPurged:'{n} notes erased',adDelWs:'Delete workspace',adDelWsQ:'Delete \u201c{w}\u201d for everyone? Its {n} notes and all their files are erased for all {p} people. This cannot be undone.',adDeleted:'Workspace deleted',adWorking:'Working\u2026',attAdd:'Attach a file',attInline:'Put back between the lines',attRotate:'Drag to rotate',crop:'Crop',cropApply:'Apply',cropReset:'Whole picture',attUp:'Attaching\u2026',attDone:'Attached',attFail:'Could not attach the file',attBig:'That file is over 20 MB',attNo:'You do not have permission to attach files here',attFile:'File',attOpen:'Open / save',attRemove:'Remove from note',attGone:'This file is not available here.',attType:'This kind of file cannot be saved from here.',attHost:'This app cannot save files. Open Petek in a browser to save it.',attSaveFail:'Could not save the file',iconColor:'Icon and colour',icIcon:'Icon',icColor:'Icon colour',icNone:'No icon',icDone:'Done',newNoteRow:'New note',folderName:'Folder name',create:'Create',save:'Save',cancel:'Cancel',rename:'Rename',del:'Delete',delFolder:'Delete folder',delFolderQ:'Notes inside move to Recently deleted.',move:'Move to folder',pin:'Pin to top',unpin:'Unpin',history:'Version history',restore:'Restore',restoreVer:'Restore this version',delForever:'Delete forever',delForeverQ:'This cannot be undone.',pinned:'Pinned',last30:'Last 30 days',untitled:'New note',noText:'No additional text',titlePh:'Title',edited:'Edited',sharedTag:'Shared',privTag:'Private',hereNow:'Here now',you:'You',someone:'Someone',guest:'Guest',crew:'Crew',contributors:'Has edited',invite:'To add people, use Share at the top of this page. Contributors and Editors can edit. Viewers can only read.',role:'Your role',rOwner:'Owner',rEditor:'Editor',rContrib:'Contributor',rViewer:'Viewer',inWord:'in',browsing:'browsing folders',inPrivate:'in private notes',saved:'Saved',saving:'Saving…',offline:'Offline. Changes are kept on this device.',unreachable:'Can’t reach the workspace yet',readonly:'View only',toolarge:'This note is too long to save. Split it in two.',loading:'Loading…',slow:'Still connecting. Notes appear when the workspace answers.',noHost:'Open this page in Claude to load the workspace.',noDb:'Sign in to Claude to open this workspace.',emptyFolder:'No notes here yet',emptyFolders:'No folders yet',holdHint:'Swipe a note or folder sideways to edit or delete it.',edit:'Edit',delNote:'Delete this note?',delNoteQ:'It moves to Recently deleted and stays there for 30 days.',lang:'עברית',fStyle:'Style',fBold:'Bold',fItalic:'Italic',fUnderline:'Underline',fSize:'Size',fColor:'Text colour',fMark:'Highlight',fLine:'Line type',fClear:'Clear formatting',fWhole:'Here you style the whole line. To style only some letters, select them and use the bar at the bottom.',more:'More',back:'Back',close:'Close',compose:'New note',fmt:'Format',heading:'Heading',body:'Body',checklist:'Checklist',bullets:'Bulleted list',numbers:'Numbered list',undo:'Undo',redo:'Redo',inTrash:'This note is in Recently deleted.',gone:'This note no longer exists.',trashHint:'Notes stay here for 30 days.',aEdited:'edited',aCreated:'created',aDeleted:'deleted',aFolder:'created folder',noActivity:'No activity yet',noVersions:'No earlier versions yet. One is kept for every 10 minutes of editing.',readOnlyToast:'You have view-only access.',saveFail:'Could not save. Check your connection.',spShared:'Shared with crew',spPriv:'Private',restored:'Restored',moved:'Moved',noOne:'Nobody else is here right now',typing:'is here',toggle:'Toggle done',collapse:'Collapse',lastEdit:'last edit'},
+he:{appName:'פתק',folders:'תיקיות',shared:'מרחב הצוות',sharedHint:'כל מי שהוזמן רואה את זה',priv:'פרטי',privHint:'רק את/ה רואה את זה',allNotes:'כל הפתקים המשותפים',unread:'לא נקראו',activity:'פעילות',trash:'נמחקו לאחרונה',unfiled:'פתקים',search:'חיפוש',results:'תוצאות',noResults:'לא נמצאו תוצאות',newFolder:'תיקיה חדשה',boards:'לוחות',board:'לוח',bdNew:'לוח חדש',bdName:'שם',bdNow:'עכשיו',today:'היום',tomorrow:'מחר',yesterday:'אתמול',bdPrev:'הקודם',bdNext:'הבא',bdOpen:'פתיחת הדף הזה',bdEmpty:'הקישו כדי לכתוב',bdNone:'אין כאן עדיין כלום',bdEvery:'מתחלף כל',bdHours:'שעות',bd12:'12 שעות',bd24:'יום',bd168:'שבוע',bdCustom:'או כל',bdStarts:'מתחיל בשעה',bdKeep:'כל דף נמחק מעצמו 7 ימים אחרי שהזמן שלו נגמר, כדי שהלוחות לא יתפסו אחסון. אפשר להסתכל אחורה עד 7 ימים ולתכנן קדימה.',bdSettings:'הגדרות הלוח',bdDel:'מחיקת הלוח',bdDelQ:'למחוק את \u201c{n}\u201d ואת כל הדפים שלו?',bdSchOn:'הפיכה לתיקיית לוח זמנים',bdSchSet:'הגדרות לוח הזמנים',bdSchOff:'חזרה לתיקייה רגילה',bdSchOffQ:'התיקייה תיפתח שוב כתיקייה רגילה. דפי לוח הזמנים שלה יימחקו תוך יום.',bdSchSub:'לוח זמנים · מתחלף כל {p}',bdSwipe:'החליקו או השתמשו בחצים כדי לראות את 7 הימים האחרונים ואת מה שמתוכנן. הקישו כדי לכתוב.',appOpen:'פתיחה באפליקציית פתק',appOpenYes:'פתק מותקנת במכשיר הזה. העתיקו את ההזמנה, פתחו את פתק ממסך הבית והקישו \u201cהצטרפות עם קישור הזמנה\u201d בפרופיל.',appOpenIos:'אם הוספתם את פתק למסך הבית, הצטרפו משם כדי שסביבת העבודה תופיע באפליקציה: העתיקו את ההזמנה, פתחו את פתק והקישו \u201cהצטרפות עם קישור הזמנה\u201d בפרופיל. או הצטרפו כאן בדפדפן.',appCopy:'העתקת ההזמנה',appCopied:'הועתק. עכשיו פתחו את פתק ממסך הבית.',appHere:'הצטרפות כאן',joinLink:'הצטרפות עם קישור הזמנה',joinPaste:'הדביקו את קישור ההזמנה',joinBad:'זה לא קישור הזמנה של פתק',adTitle:'ניהול האפליקציה',adOpen:'שימוש וניהול',adOnly:'רק מנהלי האפליקציה רואים את החלק הזה.',adStorage:'אחסון במסד הנתונים',adUsed:'{a} בשימוש, {p}% מתוך 1GB החינמי',adLeft:'מקום לעוד כ-{n} תמונות',adEst:'הגדלים הם הערכה שמחושבת מרשומות הפתקים והקבצים, לא מספרים מדויקים. המספרים המדויקים נמצאים במסוף Firebase.',adTotals:'כל האפליקציה',adWs:'סביבות עבודה',adPeople:'אנשים',adFolders:'תיקיות',adNotes:'פתקים',adTrash:'בנמחקו לאחרונה',adFiles:'קבצים מצורפים',adWsList:'סביבות עבודה, מהגדולה לקטנה',adPeopleN:'אנשים',adNotesN:'פתקים',adNone:'אין עדיין סביבות עבודה משותפות',adLimits:'מגבלות יומיות בחינם',adLimitsT:'50,000 קריאות ו-20,000 כתיבות ביום, מתאפס בסביבות 10:00 שעון ישראל. כמה נוצל היום מוצג רק במסוף Firebase.',adLinkUsage:'פתיחת השימוש ב-Firebase',adLinkUsers:'פתיחת המשתמשים המחוברים ב-Firebase',adLinkData:'פתיחת מסד הנתונים ב-Firebase',adScan:'הבדיקה הזו השתמשה בכ-{n} מתוך 50,000 הקריאות של היום.',adRefresh:'בדיקה מחדש',adFail:'הטעינה נכשלה',adCreated:'נוצרה',adLast:'פעילות אחרונה',adSize:'גודל משוער',adOwner:'בעלים',adRemove:'הסרה',adRemoveQ:'להסיר את {n} מ\u201c{w}\u201d? הגישה לפתקים שלה תיחסם.',adRemoved:'הוסר',adPurge:'ריקון נמחקו לאחרונה ({n})',adPurgeNone:'אין מה לרוקן',adPurgeQ:'פתקים שנמחקו בסביבת העבודה הזו והקבצים שלהם יימחקו לצמיתות. אי אפשר לבטל.',adPurged:'{n} פתקים נמחקו',adDelWs:'מחיקת סביבת העבודה',adDelWsQ:'למחוק את \u201c{w}\u201d לכולם? {n} הפתקים שבה וכל הקבצים שלהם יימחקו אצל כל {p} האנשים. אי אפשר לבטל.',adDeleted:'סביבת העבודה נמחקה',adWorking:'עובד\u2026',attAdd:'צירוף קובץ',attInline:'החזרה בין השורות',attRotate:'גרירה לסיבוב',crop:'חיתוך',cropApply:'החלה',cropReset:'התמונה המלאה',attUp:'מצרף\u2026',attDone:'צורף',attFail:'לא ניתן היה לצרף את הקובץ',attBig:'הקובץ גדול מ-20MB',attNo:'אין לך הרשאה לצרף קבצים כאן',attFile:'קובץ',attOpen:'פתיחה / שמירה',attRemove:'הסרה מהפתק',attGone:'הקובץ הזה לא זמין כאן.',attType:'אי אפשר לשמור מכאן קובץ מהסוג הזה.',attHost:'האפליקציה הזו לא יכולה לשמור קבצים. פתחו את פתק בדפדפן כדי לשמור.',attSaveFail:'לא ניתן היה לשמור את הקובץ',iconColor:'סמל וצבע',icIcon:'סמל',icColor:'צבע הסמל',icNone:'בלי סמל',icDone:'סיום',newNoteRow:'פתק חדש',folderName:'שם התיקיה',create:'יצירה',save:'שמירה',cancel:'ביטול',rename:'שינוי שם',del:'מחיקה',delFolder:'מחיקת תיקיה',delFolderQ:'הפתקים שבתוכה יעברו לנמחקו לאחרונה.',move:'העברה לתיקיה',pin:'הצמדה למעלה',unpin:'ביטול הצמדה',history:'היסטוריית גרסאות',restore:'שחזור',restoreVer:'שחזור הגרסה הזו',delForever:'מחיקה לצמיתות',delForeverQ:'אי אפשר לבטל את הפעולה.',pinned:'מוצמדים',last30:'30 הימים האחרונים',untitled:'פתק חדש',noText:'אין מלל נוסף',titlePh:'כותרת',edited:'נערך',sharedTag:'משותף',privTag:'פרטי',hereNow:'כאן עכשיו',you:'את/ה',someone:'מישהו',guest:'אורח',crew:'הצוות',contributors:'ערכו כאן',invite:'כדי להוסיף אנשים, השתמשו בכפתור השיתוף בראש העמוד. משתתפים ועורכים יכולים לערוך. צופים יכולים רק לקרוא.',role:'התפקיד שלך',rOwner:'בעלים',rEditor:'עורך',rContrib:'משתתף',rViewer:'צופה',inWord:'בתוך',browsing:'מעיין/ת בתיקיות',inPrivate:'בפתקים פרטיים',saved:'נשמר',saving:'שומר…',offline:'אין חיבור. השינויים נשמרים במכשיר הזה.',unreachable:'עדיין אין חיבור למרחב',readonly:'צפייה בלבד',toolarge:'הפתק ארוך מדי לשמירה. פצלו אותו לשניים.',loading:'טוען…',slow:'עדיין מתחבר. הפתקים יופיעו כשהמרחב יענה.',noHost:'פתחו את העמוד בתוך Claude כדי לטעון את המרחב.',noDb:'התחברו ל-Claude כדי לפתוח את המרחב.',emptyFolder:'אין כאן פתקים עדיין',emptyFolders:'אין תיקיות עדיין',holdHint:'החליקו פתק או תיקיה הצידה כדי לערוך או למחוק.',edit:'עריכה',delNote:'למחוק את הפתק?',delNoteQ:'הפתק יעבור לנמחקו לאחרונה ויישאר שם 30 יום.',lang:'English',fStyle:'סגנון',fBold:'מודגש',fItalic:'נטוי',fUnderline:'קו תחתון',fSize:'גודל',fColor:'צבע טקסט',fMark:'סימון',fLine:'סוג שורה',fClear:'ניקוי עיצוב',fWhole:'כאן מעצבים את כל השורה. כדי לעצב רק חלק מהאותיות, סמנו אותן והשתמשו בסרגל שבתחתית.',more:'עוד',back:'חזרה',close:'סגירה',compose:'פתק חדש',fmt:'עיצוב',heading:'כותרת',body:'גוף',checklist:'רשימת משימות',bullets:'רשימת תבליטים',numbers:'רשימה ממוספרת',undo:'ביטול',redo:'ביצוע מחדש',inTrash:'הפתק נמצא בנמחקו לאחרונה.',gone:'הפתק הזה כבר לא קיים.',trashHint:'פתקים נשארים כאן 30 יום.',aEdited:'ערך/ה את',aCreated:'יצר/ה את',aDeleted:'מחק/ה את',aFolder:'יצר/ה את התיקיה',noActivity:'אין פעילות עדיין',noVersions:'אין גרסאות קודמות עדיין. נשמרת גרסה לכל 10 דקות עריכה.',readOnlyToast:'יש לך הרשאת צפייה בלבד.',saveFail:'השמירה נכשלה. בדקו את החיבור.',spShared:'משותף לצוות',spPriv:'פרטי',restored:'שוחזר',moved:'הועבר',noOne:'אף אחד אחר לא כאן כרגע',typing:'כאן',toggle:'סימון כבוצע',collapse:'כיווץ',lastEdit:'עריכה אחרונה'}};
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){}return null;}
 var S={lang:ls('cn.lang')||((navigator.language||'').slice(0,2)==='he'?'he':'en'),db:null,user:null,room:null,me:null,uid:null,canWrite:true,isAdmin:false,isOwner:false,
   items:{s:new Map(),p:new Map()},got:{s:false,p:false},seen:null,seenLocal:{},seenInit:false,route:{k:'root'},key:'',q:'',shut:{},peers:[],prof:new Map(),fail:null,slow:false,live:false,sig:'',sheet:null,mem:new Map(),from:null};
@@ -441,7 +461,7 @@ function col(sp){return S.db.collection(colPath(sp));}
 function ref(sp,id){return col(sp).doc(id);}
 function bodyRef(sp,id){return ref(sp,id).collection('body').doc('main');}
 function verCol(sp,id){return ref(sp,id).collection('ver');}
-function all(sp){return Array.from(S.items[sp].values());}
+function all(sp){return Array.from(S.items[sp].values()).filter(function(x){return !x.bd;});}
 function byName(a,b){return String(a.name||'').localeCompare(String(b.name||''),S.lang);}
 var ORDP=new Map();
 function oOf(x){var q=ORDP.get(x.id);return q!==undefined?q:x.o;}
@@ -464,8 +484,8 @@ function subscribe(sp){
   var tm=setTimeout(function(){if(!S.got[sp]){S.slow=true;schedule();}},10000);
   col(sp).onSnapshot(function(snap){
     var m=new Map(),seen=null;
-    snap.docs.forEach(function(d){var x=d.data();if(!x)return;if(sp==='p'&&d.id==='seen'){seen=x;return;}if(x.k==='f'||x.k==='n')m.set(d.id,Object.assign({},x,{id:d.id}));});
-    S.items[sp]=m;S.got[sp]=true;clearTimeout(tm);if(sp==='s')S.slow=false;
+    snap.docs.forEach(function(d){var x=d.data();if(!x)return;if(sp==='p'&&d.id==='seen'){seen=x;return;}if(x.k==='f'||x.k==='n'||x.k==='b')m.set(d.id,Object.assign({},x,{id:d.id}));});
+    S.items[sp]=m;S.got[sp]=true;clearTimeout(tm);if(sp==='s'){S.slow=false;clearTimeout(S.pfT);S.pfT=setTimeout(prefetchAll,4000);}
     if(sp==='p'){
       if(seen)S.seen=seen;
       else if(!snap.metadata.fromCache&&!S.seenInit&&S.canWrite){S.seenInit=true;var now=Date.now();S.seen={k:'seen',_since:now};ref('p','seen').set({k:'seen',_since:now}).catch(function(){});}
@@ -611,7 +631,7 @@ function askDeleteNote(sp,n){
 /* ---------- list views ---------- */
 function folderRow(sp,f){
   var cnt=notesIn(sp,f.id).length;
-  var row=h('button',{class:'row',type:'button'},h('span',{class:'fi',icon:typeof f.ic==='string'&&NIC[f.ic]?NIC[f.ic]:(sp==='s'&&(!OFFLINE||SHARED)?IC.folderS:IC.folder),style:FCOL[f.icc]?'color:'+FCOL[f.icc]:''}),h('span',{class:'rn',dir:'auto',text:f.name||t('folders')}),
+  var row=h('button',{class:'row',type:'button'},h('span',{class:'fi',icon:typeof f.ic==='string'&&NIC[f.ic]?NIC[f.ic]:+f.sch>0?calIc():(sp==='s'&&(!OFFLINE||SHARED)?IC.folderS:IC.folder),style:FCOL[f.icc]?'color:'+FCOL[f.icc]:''}),h('span',{class:'rn',dir:'auto',text:f.name||t('folders')}),
     peersBadge(peersInFolder(sp,f.id)),h('span',{class:'dot'+(folderUnread(sp,f.id)?' on':'')}),h('span',{class:'cnt',text:String(cnt)}),h('span',{class:'chev flip',icon:IC.chev}));
   return swipeRow(row,function(){go({k:'folder',sp:sp,id:f.id});},function(){folderMenu(sp,f);},function(){deleteFolder(sp,f);},{sp:sp,id:f.id,k:'f'});
 }
@@ -655,6 +675,128 @@ function secHead(key,title,sub){
     h('button',{class:'ib',type:'button','aria-label':t('collapse'),'aria-expanded':shut?'false':'true',icon:IC.down,onclick:function(){S.shut[key]=!shut;render();}}));
 }
 function plainHead(title){return h('div',{class:'sec'},h('h2',{text:title}));}
+/* ---------- boards ---------- */
+var HR=3600e3,BKEEP=7*864e5,bdClean={};
+function bdAU(){return typeof AU==='function'?AU():(S.uid||null);}
+function calIc(){return IC.cal||(IC.cal=sv('<rect x="3.500" y="5" width="17" height="15.500" rx="2.500"/><path d="M3.500 10h17M8 3v4M16 3v4"/>'));}
+function bdInfo(sp,x){if(!x)return null;if(x.k==='b')return {sp:sp,id:x.id,name:x.name||t('board'),per:Math.max(1,+x.per||24),st:+x.st||0,fold:false,it:x};if(x.k==='f'&&+x.sch>0)return {sp:sp,id:x.id,name:x.name||t('folders'),per:Math.max(1,+x.sch),st:+x.st||0,fold:true,it:x};return null;}
+function bdLen(B){return B.per*HR;}
+function bdIdx(B,ts){return Math.floor((ts-B.st)/bdLen(B));}
+function bdStart(B,i){return B.st+i*bdLen(B);}
+function bdRange(B){var now=Date.now(),cur=bdIdx(B,now);return {cur:cur,lo:Math.min(cur,bdIdx(B,now-BKEEP)),hi:cur+Math.max(7,Math.min(60,Math.ceil(720/B.per)))};}
+function bdPages(sp){var m=new Map();S.items[sp].forEach(function(x){if(x.k==='n'&&x.bd&&!x.del)m.set(x.bd+'|'+x.bs,x);});return m;}
+function boardsIn(sp,parent){return all(sp).filter(function(x){return x.k==='b'&&normParent(sp,x)===parent;}).sort(ordCmp(byName));}
+function perText(h){return h===24?t('bd24'):h===168?t('bd168'):h===12?t('bd12'):h+' '+t('bdHours');}
+var WD={en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],he:['יום א׳','יום ב׳','יום ג׳','יום ד׳','יום ה׳','יום ו׳','שבת']};
+function dmy(d){return d.getDate()+'.'+(d.getMonth()+1);}
+function hmm(d){return pad(d.getHours())+':'+pad(d.getMinutes());}
+function bdLabel(B,i,cur){
+  var a=new Date(bdStart(B,i)),z=new Date(bdStart(B,i+1)),e=new Date(bdStart(B,i+1)-1),wd=WD[S.lang]||WD.en,txt,rel='',dd=i-cur;
+  if(B.per%24===0&&a.getHours()===0&&a.getMinutes()===0)txt=B.per===24?wd[a.getDay()]+' '+dmy(a):dmy(a)+' \u2013 '+dmy(e);
+  else if(a.toDateString()===e.toDateString())txt=wd[a.getDay()]+' '+dmy(a)+' · '+hmm(a)+'\u2013'+hmm(z);
+  else txt=dmy(a)+' '+hmm(a)+' \u2013 '+dmy(z)+' '+hmm(z);
+  if(B.per===24)rel=dd===0?t('today'):dd===1?t('tomorrow'):dd===-1?t('yesterday'):'';else if(dd===0)rel=t('bdNow');
+  return {main:txt,rel:rel};
+}
+function bdCleanup(sp){
+  if(bdClean[sp]||!S.canWrite||!S.db||!S.got||!S.got[sp]||!S.items[sp])return;bdClean[sp]=true;
+  var now=Date.now(),gone=[];
+  S.items[sp].forEach(function(x){if(x.k!=='n'||!x.bd)return;var B=bdInfo(sp,S.items[sp].get(x.bd));if(!B){if(now-(x.ca||0)>864e5)gone.push(x.id);return;}if(!((+x.bs||0)+bdLen(B)>now-BKEEP))gone.push(x.id);});
+  var q=Promise.resolve();gone.slice(0,40).forEach(function(id){q=q.then(function(){return permDelete(sp,id);});});
+}
+function openBoardPage(B,st,lab){
+  var pg=bdPages(B.sp).get(B.id+'|'+st);if(pg){go({k:'note',sp:B.sp,id:pg.id});return;}
+  if(!S.canWrite||!S.db){toast(t('readOnlyToast'));return;}
+  if(S.bdMaking)return;S.bdMaking=true;
+  var sp=B.sp,id=(B.id.replace(/[^a-z0-9]/g,'').slice(0,12)+'p'+Math.round(st/60000).toString(36)).slice(0,24),now=Date.now(),d=new Y.Doc(),title=B.name+' · '+(lab.rel?lab.rel+' ':'')+lab.main;
+  d.getArray('b').push([mkBlock('p',title.slice(0,120),newId(8)),mkBlock('p','',newId(8))]);
+  var y=b64u(Y.encodeStateAsUpdate(d));d.destroy();
+  var meta={k:'n',folder:null,bd:B.id,bs:st,pv:[],title:title.slice(0,120),preview:'',search:'',ca:now,cb:bdAU(),ua:now,ub:bdAU(),pin:false,del:0,ver:now};
+  bodyRef(sp,id).set({y:y,at:now,by:bdAU()}).then(function(){return ref(sp,id).set(meta);}).then(function(){
+    S.bdMaking=false;if(!S.items[sp].has(id))S.items[sp].set(id,Object.assign({id:id},meta));go({k:'note',sp:sp,id:id,focus:true});
+  },function(e){S.bdMaking=false;setFailed(e);});
+}
+function boardCard(B,big){
+  var rg=bdRange(B),key=B.sp+B.id;if(!S.bdOff)S.bdOff={};var i=S.bdOff[key];if(typeof i!=='number'||i<rg.lo||i>rg.hi)i=rg.cur;
+  if(S.bdShown)S.bdShown.push({B:B,cur:rg.cur});
+  var st=bdStart(B,i),pg=bdPages(B.sp).get(B.id+'|'+st),lab=bdLabel(B,i,rg.cur);
+  function to(ni){S.bdOff[key]=Math.max(rg.lo,Math.min(rg.hi,ni));if(S.bdOff[key]===rg.cur)delete S.bdOff[key];render();}
+  var prev=h('button',{class:'ib bdn pv',type:'button','aria-label':t('bdPrev'),icon:IC.chev}),next=h('button',{class:'ib bdn',type:'button','aria-label':t('bdNext'),icon:IC.chev});
+  prev.disabled=i<=rg.lo;next.disabled=i>=rg.hi;prev.onclick=function(){to(i-1);};next.onclick=function(){to(i+1);};
+  var tb=big?h('span',{class:'bdt'},h('b',{dir:'auto',text:lab.rel||lab.main}),h('span',{dir:'auto',text:lab.rel?lab.main:''})):h('span',{class:'bdt'},h('b',{dir:'auto',text:B.name}),h('span',{dir:'auto',text:(lab.rel?lab.rel+' · ':'')+lab.main}));
+  var head=h('div',{class:'bdh'},h('span',{class:'fi',icon:calIc()}),tb,prev,next);
+  if(!big&&S.canWrite){var mo=h('button',{class:'ib',type:'button','aria-label':t('more'),icon:IC.more});mo.onclick=function(){boardMenu(B);};head.append(mo);}
+  if(i!==rg.cur){var bk=h('button',{class:'bdgo',type:'button',text:B.per===24?t('today'):t('bdNow')});bk.onclick=function(){to(rg.cur);};head.append(bk);}
+  var body=h('div',{class:'bdb',role:'button',tabindex:'0','aria-label':t('bdOpen')}),L=pg&&Array.isArray(pg.pv)?pg.pv:[],num=0;
+  if(!L.some(function(x){return x&&String(x.x||'').trim();}))body.append(h('div',{class:'bde',text:S.canWrite?t('bdEmpty'):t('bdNone')}));
+  else L.forEach(function(x){if(!x)return;var ty=x.t||'p',el;num=ty==='ol'?num+1:0;
+    var mark=ty==='todo'?h('span',{class:'bk'}):ty==='ul'?h('span',{class:'bu',text:'\u2022'}):ty==='ol'?h('span',{class:'bu',text:num+'.'}):null;
+    el=h('div',{class:'bdl '+ty+(x.d?' done':''),dir:'auto'},mark,h('span',{class:'bx',text:String(x.x||'')||'\u00a0'}));body.append(el);});
+  var sx=0,sy=0,sw=false,pid=null;
+  body.addEventListener('pointerdown',function(e){sx=e.clientX;sy=e.clientY;sw=false;pid=e.pointerId;});
+  body.addEventListener('pointerup',function(e){if(e.pointerId!==pid)return;pid=null;var dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.4){sw=true;var rtl=document.documentElement.dir==='rtl',fwd=rtl?dx>0:dx<0;if(fwd&&!next.disabled)to(i+1);else if(!fwd&&!prev.disabled)to(i-1);}});
+  body.addEventListener('click',function(){if(sw){sw=false;return;}openBoardPage(B,st,lab);});
+  body.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openBoardPage(B,st,lab);}});
+  return h('div',{class:'bdc'+(big?' big':''),'data-bid':B.id},head,body);
+}
+function bdSettings(title,cur,withName,cb){
+  openSheet(title,function(b){
+    var per=cur.per||24,nm=withName?h('input',{class:'field',id:'bdName',type:'text',maxlength:'80',dir:'auto',value:cur.name||''}):null;
+    var custom=h('input',{class:'field',id:'bdHrs',type:'number',min:'1',max:'720',inputmode:'numeric',placeholder:t('bdHours'),style:'max-width:120px',value:[12,24,168].indexOf(per)<0?String(per):''});
+    var opts=[[12,t('bd12')],[24,t('bd24')],[168,t('bd168')]],btns=opts.map(function(o){var x=h('button',{type:'button','aria-pressed':o[0]===per?'true':'false',text:o[1]});x.onclick=function(){per=o[0];custom.value='';paint();};return x;});
+    function paint(){btns.forEach(function(x,k){x.setAttribute('aria-pressed',opts[k][0]===per&&!custom.value?'true':'false');});}
+    custom.addEventListener('input',function(){var v=Math.round(+custom.value);if(v>=1&&v<=720)per=v;paint();});
+    var d0=cur.st?new Date(cur.st):null,tm=h('input',{class:'field',id:'bdTime',type:'time',style:'max-width:140px',value:d0?hmm(d0):'00:00'});
+    if(nm)b.append(h('div',{class:'flbl',text:t('bdName')}),nm);
+    b.append(h('div',{class:'flbl',text:t('bdEvery')}),h('div',{class:'seg',id:'bdPer'},btns),h('div',{style:'display:flex;align-items:center;gap:10px;margin-top:8px'},h('span',{class:'note',style:'margin:0',text:t('bdCustom')}),custom));
+    b.append(h('div',{class:'flbl',text:t('bdStarts')}),tm,h('p',{class:'note',text:t('bdKeep')}));
+    b.append(h('div',{class:'btns'},h('button',{class:'btn alt',type:'button',text:t('cancel'),onclick:closeSheet}),h('button',{class:'btn',type:'button',id:'bdSave',text:t('save'),onclick:function(){
+      var v=custom.value?Math.round(+custom.value):per;if(!(v>=1&&v<=720)){custom.focus();return;}
+      var mm=/^(\d{1,2}):(\d{2})/.exec(tm.value||'00:00')||[0,0,0],hh=+mm[1],mi=+mm[2],st=cur.st;
+      if(!st||v!==cur.per||!d0||d0.getHours()!==hh||d0.getMinutes()!==mi){var a=new Date();a.setHours(hh,mi,0,0);if(a.getTime()>Date.now()&&v<=24)a.setDate(a.getDate()-1);st=a.getTime();}
+      var name=nm?(nm.value.trim()||t('board')).slice(0,80):cur.name;closeSheet();cb({name:name,per:v,st:st});}})));
+  });
+}
+function newBoard(sp,parent){
+  if(!S.canWrite||!S.db){toast(t('readOnlyToast'));return;}
+  bdSettings(t('bdNew'),{name:t('board'),per:24},true,function(v){var id=newId(),now=Date.now(),d={k:'b',name:v.name,parent:parent||null,per:v.per,st:v.st,ca:now,cb:bdAU(),ua:now};S.items[sp].set(id,Object.assign({id:id},d));ref(sp,id).set(d).catch(setFailed);render();});
+}
+function boardMenu(B){
+  if(!S.canWrite)return;var x=B.it;
+  menu(B.name,[mRow(IC.edit,t('rename'),function(){askName(t('rename'),x.name||'',function(v){setNote(B.sp,B.id,{name:v.slice(0,80)});});}),
+    mRow(calIc(),t('bdSettings'),function(){bdSettings(t('bdSettings'),{name:x.name,per:B.per,st:B.st},false,function(v){setNote(B.sp,B.id,{per:v.per,st:v.st});});}),
+    mRow(IC.trash,t('bdDel'),function(){confirmSheet(t('bdDel'),t('bdDelQ').replace('{n}',B.name),t('del'),function(){bdDrop(B);ref(B.sp,B.id).delete().catch(writeFailed);});},true)]);
+}
+function bdDrop(B){var q=Promise.resolve();S.items[B.sp].forEach(function(x){if(x.k==='n'&&x.bd===B.id)q=q.then(function(){return permDelete(B.sp,x.id);});});return q;}
+function schedOn(sp,f){bdSettings(f.sch?t('bdSchSet'):t('bdSchOn'),{name:f.name,per:+f.sch||24,st:+f.st||0},false,function(v){setNote(sp,f.id,{sch:v.per,st:v.st});});}
+function schedOff(sp,f){confirmSheet(t('bdSchOff'),t('bdSchOffQ'),t('bdSchOff'),function(){setNote(sp,f.id,{sch:0});});}
+function schedRows(sp,f){return +f.sch>0?[mRow(calIc(),t('bdSchSet'),function(){schedOn(sp,f);}),mRow(IC.folder,t('bdSchOff'),function(){schedOff(sp,f);})]:[mRow(calIc(),t('bdSchOn'),function(){schedOn(sp,f);})];}
+function schedView(sp,f){
+  var B=bdInfo(sp,f),sub=t('bdSchSub').replace('{p}',perText(B.per));S.mini={t:f.name,s:sub};bdCleanup(sp);
+  return [h('div',{class:'lt'},h('h1',{dir:'auto',text:f.name}),h('p',{class:'sub',text:sub})),boardCard(B,true),h('p',{class:'hint',text:t('bdSwipe')})];
+}
+function boardsSection(out,sp,parent){
+  bdCleanup('s');if(S.uid&&S.items.p)bdCleanup('p');
+  var bs=boardsIn(sp,parent),k='b'+(parent||'root'),add=null;
+  if(S.canWrite&&S.db){add=h('button',{class:'row add',type:'button',id:'rNewBoard'},h('span',{class:'fi',icon:calIc()}),h('span',{class:'rn',text:t('bdNew')}));add.onclick=function(){newBoard(sp,parent);};}
+  if(!bs.length&&!add)return;
+  out.push(secHead(k,t('boards')));if(S.shut[k])return;
+  bs.forEach(function(x){out.push(boardCard(bdInfo(sp,x),false));});
+  if(add)out.push(h('div',{class:'card'},add));
+}
+setInterval(function(){if(!S.bdShown||!S.bdShown.length||!S.route||S.route.k==='note'||document.hidden)return;var now=Date.now();if(S.bdShown.some(function(q){return bdIdx(q.B,now)!==q.cur;}))render();},20000);
+/* Keep a full copy of the shared workspace on this phone: every note's text and attachments are fetched once
+   (and again when they change), so the whole workspace opens and can be edited with no internet. */
+function prefetchAll(){
+  var c=window.__cloud;if(!OFFLINE||!SHARED||!c||!c.active||!c.active()||S.pfBusy||!S.items.s)return;if(navigator.onLine===false)return;
+  var key='pk.pf.'+c.wid(),done={};try{done=JSON.parse(localStorage.getItem(key)||'{}')||{};}catch(e){done={};}
+  var todo=[];S.items.s.forEach(function(x){if(x.k==='n'&&!x.del&&(done[x.id]||0)<(x.ua||x.ver||1))todo.push(x);});
+  if(!todo.length)return;S.pfBusy=true;todo.sort(function(a,b){return (b.ua||0)-(a.ua||0);});
+  var q=Promise.resolve(),n=0,batch=todo.slice(0,60);
+  batch.forEach(function(x){q=q.then(function(){if(navigator.onLine===false)throw 0;return bodyRef('s',x.id).get().then(function(){return +x.fc>0?filCol('s',x.id).get():null;}).then(function(){done[x.id]=x.ua||x.ver||1;n++;});});});
+  q.catch(function(){}).then(function(){S.pfBusy=false;var keep={};S.items.s.forEach(function(x){if(done[x.id])keep[x.id]=done[x.id];});try{localStorage.setItem(key,JSON.stringify(keep));}catch(e){}if(n>=batch.length&&todo.length>batch.length)setTimeout(prefetchAll,3000);});
+}
+window.addEventListener('online',function(){setTimeout(prefetchAll,2000);});
 function rootView(){
   var out=[],n=others().length,sN=liveNotes('s'),un=sN.filter(function(x){return isUnread('s',x);}).length;
   S.mini={t:t('folders'),s:t('appName')};
@@ -678,6 +820,7 @@ function rootView(){
   var del=all('s').concat(all('p')).filter(function(x){return x.k==='n'&&x.del;}).length;
   out.push(h('div',{class:'card',style:'margin-top:22px'},specialRow('s','trash',IC.trash,t('trash'),del)));
   out.push(h('p',{class:'hint',text:t('holdHint')}));
+  boardsSection(out,'s',null);
   return out;
 }
 function folderView(r){
@@ -687,7 +830,7 @@ function folderView(r){
   else if(id==='unfiled'){title=t('unfiled');notes=notesIn(sp,null);}
   else if(id==='trash'){title=t('trash');grouped=false;pairs=[];['s','p'].forEach(function(x){all(x).forEach(function(n){if(n.k==='n'&&n.del)pairs.push([x,n]);});});pairs.sort(function(a,b){return b[1].del-a[1].del;});notes=pairs.map(function(p){return p[1];});}
   else{var f=S.items[sp].get(id);if(!f||f.k!=='f'){S.mini={t:'',s:''};return [h('div',{class:'lt'},h('h1',{text:t('folders')})),h('div',{class:'card'},h('div',{class:'empty',text:t('emptyFolder')}))];}
-    title=f.name;notes=notesIn(sp,id);subs=foldersIn(sp,id);}
+    title=f.name;notes=notesIn(sp,id);subs=foldersIn(sp,id);if(+f.sch>0)return schedView(sp,f);}
   var nd=SPECIAL[id]?0:descFolders(sp,id).length;
   sub=nNotes(notes.length)+(nd?' · '+nFolders(nd):'')+(sp==='p'?' · '+t('privTag'):'');
   S.mini={t:title,s:sub};
@@ -699,6 +842,7 @@ function folderView(r){
   if(!grouped){if(pairs.length)out.push(h('div',{class:'card',style:'margin-top:14px'},pairs.map(function(p){return noteRow(p[0],p[1]);})));out.push(h('p',{class:'hint',text:t('trashHint')}));purgeOld(pairs);}
   else groupNotes(notes).forEach(function(g){out.push(plainHead(g[0]));out.push(h('div',{class:'card'},g[1].map(function(n){return noteRow(sp,n);})));});
   if(nar)out.push(h('div',{class:'card',style:'margin-top:14px'},nar));
+  if(!SPECIAL[id])boardsSection(out,sp,id);
   return out;
 }
 function searchView(){
@@ -758,7 +902,7 @@ function deleteFolder(sp,f){
     if(S.route.k==='folder'&&ids[S.route.id])go(parentRoute({k:'folder',sp:sp,id:f.id}),'b');
   });
 }
-function folderMenu(sp,f){if(!S.canWrite)return;menu(f.name,[mRow(IC.folderP,t('newFolder'),function(){newFolder(sp,f.id);}),mRow(IC.edit,t('rename'),function(){renameFolder(sp,f);}),mRow(NIC.star,t('iconColor'),function(){iconSheet(sp,f,true);}),mRow(IC.trash,t('delFolder'),function(){deleteFolder(sp,f);},true)]);}
+function folderMenu(sp,f){if(!S.canWrite)return;menu(f.name,[mRow(IC.folderP,t('newFolder'),function(){newFolder(sp,f.id);}),mRow(IC.edit,t('rename'),function(){renameFolder(sp,f);}),mRow(NIC.star,t('iconColor'),function(){iconSheet(sp,f,true);})].concat(schedRows(sp,f)).concat([mRow(IC.trash,t('delFolder'),function(){deleteFolder(sp,f);},true)]));}
 function setNote(sp,id,patch,msg){ref(sp,id).update(patch).then(function(){if(msg)toast(msg);},writeFailed);}
 function trashNote(sp,n){setNote(sp,n.id,{del:Date.now(),db:AU()});if(S.route.k==='note'&&S.route.id===n.id)go(parentRoute(S.route),'b');}
 function permDelete(sp,id){
@@ -788,7 +932,7 @@ function moreMenu(){
   var r=S.route;
   if(r.k==='note'){var n=S.items[r.sp].get(r.id);if(n&&S.canWrite){noteMenu(r.sp,n);return;}menu(t('more'),[mRow(IC.globe,t('lang'),toggleLang)]);return;}
   var rows=[];
-  if(r.k==='folder'&&!SPECIAL[r.id]){var f=S.items[r.sp].get(r.id);if(f&&S.canWrite){rows.push(mRow(IC.folderP,t('newFolder'),function(){newFolder(r.sp,f.id);}),mRow(IC.edit,t('rename'),function(){renameFolder(r.sp,f);}),mRow(IC.trash,t('delFolder'),function(){deleteFolder(r.sp,f);},true));}}
+  if(r.k==='folder'&&!SPECIAL[r.id]){var f=S.items[r.sp].get(r.id);if(f&&S.canWrite){rows.push(mRow(IC.folderP,t('newFolder'),function(){newFolder(r.sp,f.id);}),mRow(IC.edit,t('rename'),function(){renameFolder(r.sp,f);}));rows.push.apply(rows,schedRows(r.sp,f));rows.push(mRow(IC.trash,t('delFolder'),function(){deleteFolder(r.sp,f);},true));}}
   else if(r.k==='root'&&S.canWrite)rows.push(mRow(IC.folderP,t('newFolder'),function(){newFolder(null,null);}));
   if(OFFLINE&&SHARED)rows.push(mRow(IC.pulse,t('activity'),activitySheet));
   if(OFFLINE){if(!SHARED)rows.push(mRow(IC.tray,t('backup'),backupExport),mRow(IC.back2,t('restoreFile'),backupImport));if(!STANDALONE)rows.push(mRow(IC.folderP,t('install'),function(){ls('cn.noInstall',null);go({k:'root'},'b');}));}
@@ -1308,6 +1452,7 @@ function flushMeta(){
   clearTimeout(ED.metaT);if(!ED.metaDirty||!ED.eng||ED.ro)return;ED.metaDirty=false;
   var sp=ED.sp,id=ED.id,bl=snapshotBlocks(),lines=bl.map(function(x){return x.x;}),now=Date.now();
   var patch={title:(lines[0]||'').trim().slice(0,120),preview:((lines.slice(1).filter(function(s){return s.trim();})[0])||'').trim().slice(0,140),search:lines.join('\n').toLowerCase().slice(0,1500),ua:now,ub:AU()};
+  var bdn=S.items[sp].get(id);if(bdn&&bdn.bd)patch.pv=bl.slice(1,41).map(function(x){return {t:x.t,d:x.d?1:0,x:(x.t==='file'?'\ud83d\udcce ':'')+String(x.x||'').slice(0,240)};});
   var fc=0,fs=0;ED.eng.blocks.forEach(function(m){if(m.get('t')==='file'){fc++;fs+=+m.get('s')||0;}});patch.fc=fc;patch.fs=fs;
   var n=S.items[sp].get(id),ver=!n||now-(n.ver||0)>=6e5;if(ver)patch.ver=now;
   ED.metaP=ED.metaP.then(function(){if(ver)saveVersion(sp,id,bl,now);return ref(sp,id).update(patch);}).catch(writeFailed);
@@ -1374,7 +1519,7 @@ function historySheet(sp,id){
 }
 
 /* ---------- offline app ---------- */
-var APPV='46';
+var APPV='48';
 var STANDALONE=(function(){try{return !!navigator.standalone||matchMedia('(display-mode: standalone)').matches;}catch(e){return false;}})();
 var IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),installEvt=null;
 function backupExport(){
@@ -1597,7 +1742,7 @@ function render(){
   if(S.fail){unmountEditor();v.replaceChildren.apply(v,msgView(t(S.fail)));}
   else if(r.k==='note'){if(!same||!ED.eng||S.force){S.force=false;buildNote(r);}updateNoteChrome(r);}
   else{
-    if(ED.eng)unmountEditor();
+    if(ED.eng)unmountEditor();S.bdShown=[];
     var keep=sc.scrollTop,kids=!S.got.s?msgView(S.slow?t('slow'):t('loading')):S.q.trim()?searchView():r.k==='root'?rootView():folderView(r);
     v.replaceChildren.apply(v,kids);sc.scrollTop=same?keep:(S.mem.get(key)||0);
   }

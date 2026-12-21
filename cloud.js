@@ -8,7 +8,7 @@
   (function () { var m = /^#join-([a-z0-9]{8,40})-([a-z0-9]{8,40})$/.exec(location.hash || ''); if (!m) return; ls('pk.join', m[1] + '-' + m[2]); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; } })();
   if (!FC || !FC.apiKey || !F) return;
   var app = F.initializeApp(FC), auth = F.getAuth(app), db;
-  try { db = F.initializeFirestore(app, { localCache: F.persistentLocalCache({ tabManager: F.persistentMultipleTabManager() }) }); } catch (e) { db = F.getFirestore(app); }
+  try { db = F.initializeFirestore(app, { localCache: F.persistentLocalCache({ cacheSizeBytes: -1, tabManager: F.persistentMultipleTabManager() }) }); } catch (e) { db = F.getFirestore(app); }
   var U = null, subs = [], state = 'loading', err = '', wsList = [], wsUnsub = null, members = new Map(), readyRes, ready = new Promise(function (r) { readyRes = r; });
   var WID = ls('pk.ws') || '', DEV = ls('pk.dev'); if (!DEV) { DEV = rid(10); ls('pk.dev', DEV); }
   function notify() { subs.forEach(function (f) { try { f(); } catch (e) {} }); }
