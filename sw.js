@@ -1,4 +1,4 @@
-const V = 'petek-v53';
+const V = 'petek-v54';
 const FILES = ['./', 'index.html', 'yjs.js', 'shim.js', 'config.js', 'fb.js', 'cloud.js', 'account.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable.png', 'apple-touch-icon.png',
   'fonts/heebo-hebrew-400-normal.woff2', 'fonts/heebo-hebrew-500-normal.woff2', 'fonts/heebo-hebrew-600-normal.woff2', 'fonts/heebo-hebrew-700-normal.woff2',
   'fonts/heebo-latin-400-normal.woff2', 'fonts/heebo-latin-500-normal.woff2', 'fonts/heebo-latin-600-normal.woff2', 'fonts/heebo-latin-700-normal.woff2',
@@ -13,3 +13,5 @@ self.addEventListener('fetch', e => {
     return hit || (await net) || new Response('Offline', { status: 503 });
   }));
 });
+
+self.addEventListener('notificationclick', e => { e.notification.close(); e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(cs => { for (const c of cs) { if ('focus' in c) return c.focus(); } return self.clients.openWindow('./'); })); });
